@@ -7,6 +7,7 @@ Apply a platform note only when the platform is named or clearly implied. Condit
 - Put all instructions in one self-contained prompt.
 - Refer to source material generically as supplied text, files, images, links, or repository context.
 - Request a structured result and an explicit fallback for missing or unreadable inputs.
+- When image output is requested and the generator's resolution limits are unknown, use `Output size: [LARGEST SUPPORTED DIMENSIONS]; aspect ratio: [RATIO]`. Express render quality through observable geometry, materials, lighting, composition, and artifact checks.
 
 ## ChatGPT and OpenAI API
 

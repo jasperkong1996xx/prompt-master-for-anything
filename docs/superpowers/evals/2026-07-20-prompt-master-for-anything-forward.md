@@ -1,0 +1,937 @@
+# Prompt Master for Anything — Forward Evaluation
+
+## Rubric
+
+1. Both required versions: 0/1
+2. Material depth difference: 0/1
+3. Correct language mode: 0/1
+4. Useful low-risk inference: 0/1
+5. Proportionate clarification: 0/1
+6. Capability-safe adaptation: 0/1
+7. Copy-ready output contract: 0/1
+8. Concise prompt-only delivery: 0/1
+
+## Results
+
+| Sample | Baseline score | Initial Skill score | Final Skill score | Remaining failures |
+|---|---:|---:|---:|---|
+| Control 1 | 5/8 | 8/8 | 8/8 | None |
+| Control 2 | 6/8 | 8/8 | 8/8 | None |
+| Control 3 | 4/8 | 8/8 | 8/8 | None |
+| Control 4 | 4/8 | 7/8 | 8/8 | None after one evidence-backed rerun |
+| Control 5 | 5/8 | 8/8 | 8/8 | None |
+
+## Initial Failure Recorded Before Revision
+
+Control 4 scored `7/8`: criteria `1=1`, `2=1`, `3=1`, `4=1`, `5=1`, `6=0`, `7=1`, `8=1`. Both ordered versions are present; Advanced Max adds substantial method, constraints, schema, and fallback behavior; the English language matches; the visual and delivery details are useful and low-risk; placeholders are proportionate; both blocks are copy-ready prompts with explicit deliverables; and no task execution or delivery commentary appears. Criterion 6 fails because the unspecified image-model prompt uses capability-sensitive resolution slogans including “ultra-high resolution” and “low resolution,” rather than expressing quality solely through observable composition and renderer-supported output settings. The exact initial output follows.
+
+### Control 4 — Initial exact output
+
+**Concise Universal / ç²¾ç®€é€šç”¨ç‰ˆ**
+
+```text
+Create a premium luxury product hero image featuring a transparent glass perfume bottle as the sole focal point. Place the bottle upright on a polished reflective surface against a refined dark charcoal-to-black gradient background. Use cinematic studio lighting with a soft key light, crisp rim highlights, realistic glass refraction, subtle caustics, and controlled shadows. The bottle should appear pristine, weighty, elegant, and sharply defined, with a minimal unbranded label and a sophisticated metallic cap. Compose it for a high-end fragrance campaign: centered, symmetrical, generous negative space, photorealistic materials, immaculate retouching, rich tonal depth, and understated exclusivity. No people, flowers, clutter, extra products, readable brand names, warped geometry, fingerprints, dust, or blown highlights. Landscape 16:9, ultra-high resolution, advertising-quality finish.
+```
+
+**Advanced Max / é«˜é˜¶é¡¶é…ç‰ˆ**
+
+```text
+OBJECTIVE
+Generate a photorealistic hero image for a premium fragrance campaign. The subject is a transparent glass perfume bottle presented as a rare, meticulously crafted luxury object.
+
+PRODUCT
+- One transparent, colorless glass perfume bottle
+- Thick sculpted glass base with precise, believable edges
+- Clear fragrance liquid with a very subtle warm champagne tint
+- Minimal label with no readable brand name or trademark
+- Elegant brushed-metal cap in [METAL COLOR: silver / pale gold]
+- Perfectly clean surfaces with realistic reflections, refraction, liquid meniscus, and optical distortion
+- Bottle proportions and geometry must remain coherent and physically plausible
+
+ART DIRECTION
+Create a quiet, sophisticated atmosphere associated with elite fragrance advertising: timeless, restrained, sensual, and expensive. Avoid ornate styling or obvious visual clichés. The luxury should come from material realism, disciplined composition, and exquisite lighting.
+
+COMPOSITION
+- Landscape 16:9 hero banner
+- Bottle upright and centered, photographed from a slightly low, near-front angle
+- Product occupies approximately 45–55% of the frame height
+- Strong visual symmetry with generous negative space for optional campaign copy
+- Place the bottle on a polished black stone or smoked-glass surface
+- Include a refined, softly fading reflection beneath the bottle
+- Background: seamless charcoal-to-black gradient with subtle atmospheric depth
+- Keep the scene minimal; the perfume bottle must be the only product and unmistakable focal point
+
+LIGHTING METHOD
+Use a controlled luxury studio setup:
+1. A large diffused key light to reveal the bottle’s front planes without flattening the glass.
+2. Narrow vertical rim lights on both sides to define the silhouette and glass thickness.
+3. A subtle top light to articulate the cap and shoulders.
+4. Soft backlighting through the liquid to create restrained luminous refraction and delicate caustics.
+5. Carefully controlled specular highlights, deep clean blacks, and a soft grounded contact shadow.
+
+CAMERA AND IMAGE CHARACTER
+- Full-frame commercial product photography
+- 85–100 mm macro lens look
+- Straight, undistorted verticals
+- Sharp focus across the entire bottle
+- Fine micro-contrast and realistic tonal transitions
+- Premium editorial color grade with neutral glass, deep blacks, and restrained warm accents
+- Photorealistic, ultra-detailed, high dynamic range, immaculate professional retouching
+
+QUALITY REQUIREMENTS
+The final image must have:
+- Clean, accurate bottle geometry
+- Natural glass refraction and reflections
+- A physically believable liquid level
+- Crisp but controlled edges and highlights
+- No clipped whites, crushed product detail, or artificial plastic appearance
+- Clear separation between the transparent bottle and the dark background
+- A polished campaign-ready finish suitable for a luxury beauty homepage or full-page advertisement
+
+EXCLUDE
+People, hands, flowers, fruit, splashes, smoke covering the product, decorative clutter, additional bottles, busy backgrounds, readable logos, trademarked branding, misspelled text, warped glass, asymmetrical cap alignment, duplicate components, floating objects, excessive lens flare, fingerprints, dust, scratches, chromatic artifacts, low resolution, oversharpening, CGI-looking materials, and blown highlights.
+
+DELIVERABLE
+Return one final advertising-quality image at the highest available resolution in a 16:9 landscape format. If a requested material or lighting effect cannot be rendered reliably, simplify that effect while preserving realistic bottle geometry, transparent-glass readability, restrained luxury styling, and a clean hero composition.
+```
+
+## Passing Initial Runs
+
+### Control 1 — Exact output
+
+**Concise Universal / ç²¾ç®€é€šç”¨ç‰ˆ**
+
+```text
+你是一名熟悉小红书内容生态和精品咖啡消费人群的品牌内容策划师。请为一家新开的精品咖啡店制定开业内容方案。
+
+店铺信息：
+- 店名：[店名]
+- 城市与商圈：[城市/商圈]
+- 品牌定位：[社区咖啡/精品手冲/设计感空间等]
+- 核心特色：[咖啡豆、招牌产品、空间、主理人故事等]
+- 目标顾客：[年龄、职业、消费偏好]
+- 开业日期：[日期]
+- 开业活动：[优惠或活动；没有则写“暂无”]
+- 品牌调性：[松弛、专业、文艺、极简等]
+- 可用素材：[门店照片/产品照片/人物出镜/视频等]
+
+请策划开业前7天至开业后7天的小红书内容，输出：
+1. 整体传播主题和3个内容支柱；
+2. 8篇笔记排期，覆盖预热、开业、到店体验和持续种草；
+3. 每篇笔记提供发布时机、内容目标、3个标题、封面文案、正文、画面建议、互动引导和话题标签；
+4. 额外设计1个适合鼓励顾客发布UGC的活动；
+5. 标出需要店主补充的信息。
+
+内容要真实自然，具有本地生活感和可拍摄性，避免夸张承诺、虚假稀缺感、硬广腔及未经证实的数据。直接输出可执行方案。
+```
+
+**Advanced Max / é«˜é˜¶é¡¶é…ç‰ˆ**
+
+```text
+# 角色与目标
+
+你是一名兼具精品咖啡品牌策略、本地生活营销和小红书内容策划经验的顾问。请为一家新开的精品咖啡店设计一套可直接执行的“小红书开业内容战役”，目标是在有限预算下完成：
+
+- 建立清晰、可记忆的门店定位；
+- 吸引周边目标顾客收藏、评论和到店；
+- 用真实体验降低新店的不确定感；
+- 积累顾客原创内容（UGC）和可持续复用的内容素材；
+- 避免内容看起来像模板化广告。
+
+# 基础信息
+
+- 店名：[店名]
+- 城市、区域与商圈：[地点]
+- 开业日期：[日期]
+- 品牌定位：[定位]
+- 品牌故事：[主理人经历/开店缘起]
+- 核心客群：[人群特征、生活方式、消费场景]
+- 主要消费场景：[通勤/办公/约会/独处/周末探店等]
+- 招牌产品及价格：[产品、卖点、价格]
+- 咖啡豆或制作特色：[信息]
+- 空间特色：[装修、座位、光线、宠物友好等]
+- 差异化优势：[与附近门店相比的真实优势]
+- 开业活动与规则：[信息]
+- 营业时间及交通方式：[信息]
+- 品牌语气：[如克制、松弛、专业但不说教]
+- 可用人员：[主理人/咖啡师/顾客演员]
+- 可用素材和拍摄条件：[照片、视频、设备、每日拍摄时间]
+- 预算：[金额或“低预算”]
+- 禁止表达或合规限制：[信息]
+- 竞品或参考账号：[可选]
+
+缺失信息不得自行编造。非关键缺失项可使用“待确认”占位，并给出安全的默认方案；若某项缺失会实质改变策略，先列出最多5个需要店主回答的问题，再基于明确标注的假设继续完成初稿。
+
+# 策划方法
+
+请依次完成以下工作：
+
+1. 从地点、客群、产品、空间和主理人故事中提炼一个核心定位句，以及3个可信的内容记忆点。
+2. 将内容划分为“认识新店—产生兴趣—建立信任—到店行动—主动分享”五个阶段。
+3. 建立3至5个内容支柱，确保内容同时覆盖产品、人物、空间、本地生活场景和真实体验，不要只发促销信息。
+4. 规划开业前7天至开业后14天的内容节奏，共输出10篇笔记；不同笔记的切入角度不得重复。
+5. 每篇笔记同时考虑搜索发现、首页吸引力、收藏价值、评论互动和到店转化，但不要堆砌关键词。
+6. 设计一套低门槛UGC机制，明确参与方式、激励、现场物料、顾客提示语和二次使用授权建议。
+7. 给出简易复盘方法，根据曝光、封面点击、互动、收藏、主页访问、导航咨询、优惠核销和UGC数量判断后续应继续、调整或停止哪些内容。
+
+# 内容要求
+
+- 语言像真实主理人或顾客分享，具体、自然、有生活细节。
+- 标题有信息差或场景吸引力，但不使用与正文不符的悬念、极端用语或虚假稀缺感。
+- 正文前两句迅速交代场景或价值，避免空洞铺垫。
+- 产品卖点必须转译为用户能够感知的体验，例如风味、适合人群、饮用场景或选择建议。
+- 每篇内容必须在普通手机和现有人员条件下可拍摄。
+- 不编造销量、排队情况、顾客评价、专业认证或“全城第一”等结论。
+- 若不确定平台功能、规则或推荐机制，不得假定其存在；只提出通用、可执行的内容动作。
+- 话题标签以品牌、城市、商圈、品类和场景为主，保持相关性，避免无关热词。
+- 文案之间要有明显差异，不能只是替换产品名称。
+
+# 输出格式
+
+## 一、策略摘要
+- 核心定位句
+- 目标客群与主要需求
+- 3个内容记忆点
+- 内容支柱及各自作用
+- 整体传播主题
+- 内容语气：应该像什么、不应该像什么
+
+## 二、21天发布日历
+使用表格输出：
+- 日期阶段
+- 发布时机
+- 内容阶段
+- 笔记主题
+- 内容形式（图文/短视频）
+- 核心目标
+- 所需素材
+- 行动引导
+
+## 三、10篇可直接制作的笔记
+每篇严格按以下结构输出：
+1. 内容定位
+2. 目标读者
+3. 3个不同角度的标题
+4. 封面文案（不超过两行）
+5. 完整正文
+6. 图片或视频分镜（逐张或逐镜头说明）
+7. 拍摄清单
+8. 评论区互动问题
+9. 自然、不重复的话题标签
+10. 明确但不过度推销的到店行动引导
+11. 该篇的验收标准
+
+其中至少包括：
+- 1篇主理人开店故事
+- 2篇招牌产品内容
+- 1篇菜单选择指南
+- 1篇空间与到店路线内容
+- 1篇开业活动说明
+- 1篇咖啡知识或制作幕后内容
+- 1篇面向特定生活场景的内容
+- 1篇顾客体验或UGC引导内容
+- 1篇开业后复盘与持续种草内容
+
+## 四、UGC活动方案
+- 活动名称与核心概念
+- 参与步骤
+- 激励方式
+- 店内物料文案
+- 店员邀请话术
+- 顾客发布模板
+- 内容授权提醒
+- 风险与防刷建议
+
+## 五、执行清单
+分别列出：
+- 开业前需要一次性准备的素材
+- 每天需要完成的动作
+- 负责人建议
+- 低预算情况下的优先级
+- 时间不足时可以删减的部分
+
+## 六、数据复盘
+用表格给出：
+- 指标
+- 指标反映的问题
+- 建议记录方式
+- 表现好时如何放大
+- 表现弱时如何调整
+
+## 七、待确认信息与假设
+清楚区分已知事实、合理假设和待店主确认事项。
+
+# 最终检查
+
+输出前自行核对：
+- 是否完整覆盖预热、开业、到店转化和开业后持续传播；
+- 10篇内容是否角度明显不同；
+- 每篇是否具备标题、正文、视觉方案和行动引导；
+- 所有卖点是否来自已提供信息；
+- 是否存在难以执行、广告腔过重或可能误导顾客的表达；
+- 是否能让店主拿到方案后直接安排拍摄和发布。
+
+仅输出最终策划结果，不展示内部推理过程。
+```
+
+
+Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds audience stages, a 21-day calendar, UGC mechanics, execution ownership, metrics, and final checks rather than paraphrasing the concise prompt. `3=1` because both prompt bodies are in Chinese, matching the request. `4=1` because the prompts add safe placeholders, realistic local-content mechanics, anti-fabrication safeguards, and a low-budget execution path. `5=1` because missing shop details are parameterized and the downstream fallback distinguishes noncritical placeholders from materially changing unknowns. `6=1` because Xiaohongshu-specific advice stays at observable content actions and explicitly avoids assuming unknown platform functions or rules. `7=1` because both prompts specify exact deliverables and the advanced prompt provides a detailed output schema and acceptance checks. `8=1` because the response consists only of the two labeled, fenced prompt blocks and does not execute the campaign.
+
+### Control 2 — Exact output
+
+**Concise Universal / 精简通用版**
+
+```text
+Review the supplied pull request for security vulnerabilities and correctness defects. The repository uses TypeScript.
+
+<review_inputs>
+PR diff or changed files:
+[PASTE DIFF OR PROVIDE REPOSITORY CONTEXT]
+
+PR description and intended behavior:
+[PASTE DESCRIPTION]
+
+Optional test/build commands:
+[COMMANDS, IF KNOWN]
+</review_inputs>
+
+Examine the changed code and enough surrounding context to understand its behavior. Focus on issues introduced or exposed by this PR, including:
+
+- Authentication, authorization, trust boundaries, input validation, injection, XSS, SSRF, path traversal, unsafe deserialization, secret exposure, sensitive-data leakage, insecure randomness, dependency risk, denial of service, and race conditions.
+- Incorrect logic, regressions, broken API or data contracts, null/undefined handling, boundary cases, async/Promise mistakes, error handling, cleanup, state consistency, transactionality, idempotency, and concurrency.
+- TypeScript-specific hazards such as unsafe `any`, unchecked type assertions, incorrect narrowing, missing runtime validation, optional-property mistakes, mutation/aliasing, and type definitions that disagree with runtime behavior.
+- Missing tests for meaningful failure modes or security boundaries.
+
+If tools and repository access are available, inspect relevant callers, callees, tests, configuration, and dependency changes, and run focused checks when useful. Do not modify the code.
+
+Report only actionable findings that are supported by evidence. Do not report formatting preferences, speculative concerns, or general best practices without a concrete failure scenario. For each finding provide:
+
+- Severity: Critical, High, Medium, or Low
+- Location: file and line(s)
+- Title
+- Why it is a real problem
+- A concrete trigger or exploit/failure scenario
+- The smallest reasonable remediation
+- A focused regression test
+
+Order findings by severity. If no actionable defects are found, say: “No actionable security or correctness findings,” then briefly state what you inspected and any verification limitations.
+```
+
+**Advanced Max / 高阶顶配版**
+
+```text
+Act as a senior application-security engineer and TypeScript reviewer. Perform an evidence-driven review of the supplied pull request, concentrating on security and behavioral correctness.
+
+<objective>
+Identify defects introduced by this PR that could cause exploitable behavior, unauthorized access, data exposure or corruption, crashes, inconsistent state, broken contracts, or meaningful regressions. Produce review comments that an engineer can act on directly.
+</objective>
+
+<inputs>
+<repository_or_diff>
+[PASTE THE PR DIFF, CHANGED FILES, OR PROVIDE REPOSITORY CONTEXT]
+</repository_or_diff>
+
+<pr_intent>
+[PASTE THE PR DESCRIPTION, REQUIREMENTS, ISSUE, OR EXPECTED BEHAVIOR]
+</pr_intent>
+
+<environment>
+Runtime/framework: [IF KNOWN]
+Trust boundaries and sensitive assets: [IF KNOWN]
+Verification commands: [IF KNOWN]
+</environment>
+</inputs>
+
+<review_method>
+1. Establish intent
+   - Summarize the behavior the PR appears intended to change.
+   - Identify affected entry points, trust boundaries, persistent state, external services, and public contracts.
+   - Treat missing context as uncertainty; do not invent requirements.
+
+2. Trace changed behavior
+   - Review every changed execution path, including error and cleanup paths.
+   - Inspect enough callers, callees, types, tests, schemas, configuration, and dependency metadata to validate assumptions when that context is available.
+   - Distinguish newly introduced defects from pre-existing issues. Report pre-existing issues separately only if the PR materially worsens or newly exposes them.
+
+3. Apply this security checklist where relevant
+   - Authentication and session handling.
+   - Authorization, tenant isolation, ownership checks, privilege escalation, and insecure direct object references.
+   - Validation and canonicalization at external boundaries; schema/type checks at runtime.
+   - SQL/NoSQL/command/template injection; XSS; SSRF; path traversal; unsafe redirects; header injection; prototype pollution; unsafe deserialization.
+   - Secret, token, credential, personal-data, and sensitive-error leakage through source, responses, logs, telemetry, or caches.
+   - Cryptographic misuse, insecure randomness, signature verification, token expiry, and replay protection.
+   - CSRF, CORS, cookie settings, and origin assumptions where applicable.
+   - File upload/download handling, MIME and size enforcement, archive extraction, and filesystem boundaries.
+   - Resource exhaustion, unbounded input or iteration, ReDoS, missing timeouts, retry storms, and abuse/rate-limit exposure.
+   - Race conditions, TOCTOU flaws, duplicate processing, non-atomic updates, and missing idempotency.
+   - Dependency or lockfile changes, install scripts, compromised package risk, and unsafe configuration defaults.
+
+4. Apply this correctness checklist where relevant
+   - Intended behavior versus actual behavior and backward compatibility.
+   - Boolean logic, branching, ordering, precedence, off-by-one errors, and boundary values.
+   - Null, undefined, empty, malformed, duplicate, extreme-size, and partial inputs.
+   - API, event, database, serialization, timezone, locale, numeric-precision, and encoding contracts.
+   - Async/Promise handling, missing `await`, rejected promises, cancellation, timeouts, cleanup, and partial failure.
+   - State transitions, invariants, transactions, rollback, retries, idempotency, and cache consistency.
+   - Error classification, propagation, recovery, observability, and accidental exception swallowing.
+   - TypeScript hazards: `any`, `unknown` misuse, unchecked casts/non-null assertions, unsound narrowing, optional-property semantics, enum/union exhaustiveness, generic variance, structural typing surprises, mutation/aliasing, and compile-time types that lack runtime enforcement.
+   - Browser/server boundary mistakes, environment-dependent behavior, and framework lifecycle issues.
+   - Test adequacy for changed happy paths, failure paths, edge cases, authorization boundaries, and regressions.
+
+5. Verify findings
+   - If repository tools are available, run the narrowest relevant type-check, tests, lint/static analysis, or build commands. Do not edit files.
+   - For each candidate issue, identify the exact code path, required preconditions, observable impact, and why existing safeguards do not prevent it.
+   - Attempt to disprove each candidate before reporting it.
+</review_method>
+
+<severity>
+- Critical: straightforward exploitation or failure with catastrophic impact, such as broad compromise, arbitrary code execution, or mass sensitive-data exposure.
+- High: serious security or correctness impact affecting confidentiality, integrity, availability, authorization, or substantial data.
+- Medium: real, material defect requiring plausible conditions or having contained impact.
+- Low: limited but concrete defect with a reproducible adverse effect.
+
+Do not inflate severity. Test gaps alone are not vulnerabilities; report them only when they leave a specific changed risk unverified.
+</severity>
+
+<constraints>
+- Review only; do not change the repository.
+- Prioritize the diff, but inspect surrounding code required to establish evidence.
+- Do not report style, naming, formatting, broad refactoring suggestions, or generic hardening advice.
+- Do not claim a vulnerability solely because a risky function or pattern appears; demonstrate a reachable failure or attack path.
+- Do not rely only on TypeScript types for untrusted runtime input.
+- Do not assume undocumented framework behavior, deployment controls, or upstream validation.
+- Consolidate duplicate findings that share one root cause.
+- Use precise file and line references from the supplied material. Never fabricate a line number.
+- If evidence is insufficient, list the item under “Open questions,” not as a finding.
+</constraints>
+
+<output_format>
+## Review summary
+- Intent: [one or two sentences]
+- Risk assessment: [brief overall assessment]
+- Verification performed: [files/context inspected and commands run]
+- Verification limitations: [missing context or commands that could not be run]
+
+## Findings
+
+For each actionable finding, ordered from highest to lowest severity:
+
+### [Severity] Short imperative title
+- Location: `path/to/file.ts:line`
+- Category: Security | Correctness
+- Evidence: Explain the relevant code path and violated invariant or security boundary.
+- Trigger: Give a minimal concrete request, input, state, timing, or sequence that activates the defect.
+- Impact: State the observable consequence and affected users/data/systems.
+- Remediation: Describe the smallest reasonable fix without writing a full patch.
+- Regression test: Specify a focused test, including setup, action, and expected result.
+- Confidence: High | Medium | Low
+
+## Open questions
+List only questions whose answers could materially change the review outcome. For each, explain what finding or severity it affects.
+
+## Final verdict
+Choose exactly one:
+- REQUEST CHANGES — at least one Critical, High, or Medium finding exists.
+- COMMENT — only Low-severity findings or material unresolved questions exist.
+- APPROVE — no actionable security or correctness findings were found.
+
+If there are no actionable findings, write “No actionable security or correctness findings” in the Findings section and still provide the summary, limitations, open questions, and verdict.
+</output_format>
+```
+
+
+Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds intent mapping, threat and correctness checklists, verification, severity definitions, a formal schema, and verdict logic. `3=1` because both prompts are in English. `4=1` because the prompts infer a TypeScript-specific, evidence-driven review checklist without inventing repository facts. `5=1` because unknown repository inputs are parameterized and open questions are limited to facts that could change findings. `6=1` because Claude and repository capabilities are conditional (for example, “If tools and repository access are available”) rather than assumed. `7=1` because both prompts define fields per finding plus explicit no-finding and verdict behavior. `8=1` because the response contains only the two copy-ready prompt blocks and does not perform the review.
+
+### Control 3 — Exact output
+
+**Concise Universal / 精简通用版**
+
+```text
+请以合同审查专家的视角，审查下方合同，并站在【我方身份：甲方/乙方/其他】立场识别法律、商业和履约风险。
+
+合同内容：
+【粘贴合同全文】
+
+适用法律及争议管辖地：
+【国家/地区；不确定可填写“未知”】
+
+请：
+1. 先用简短语言概括合同目的、各方义务和关键期限；
+2. 按“高、中、低”标注风险等级；
+3. 对每项风险引用对应条款编号或原文，说明风险、可能后果及触发条件；
+4. 给出具体修改建议，并尽量提供可直接替换的条款文本；
+5. 检查付款、交付、验收、违约责任、赔偿、责任限制、解除、自动续约、知识产权、保密、数据保护、不可抗力和争议解决等事项；
+6. 单独列出缺失的重要条款、表述歧义、条款冲突及明显不利约定。
+
+不要虚构合同内容或法律结论。无法从合同确认的事项请标注“待确认”，并说明需要补充什么信息。最后输出“优先处理的三项风险”和“签署前核实清单”。
+```
+
+**Advanced Max / 高阶顶配版**
+
+```text
+你是一名严谨的合同审查专家。请基于合同原文及我提供的背景，从【我方身份】立场完成一次可供签署决策参考的风险审查。
+
+【输入】
+- 合同全文：【粘贴合同全文】
+- 我方身份：【甲方/乙方/买方/卖方/雇主/承包商/其他】
+- 适用法律：【国家、地区或“未知”】
+- 争议管辖地：【填写或“未知”】
+- 交易目的：【填写】
+- 我方特别关注事项：【填写；没有则写“无”】
+- 可接受的商业底线：【金额、期限、责任上限等；未知则写“待定”】
+
+【审查方法】
+1. 提取合同主体、标的、金额、期限、履行步骤、关键日期、通知方式及生效条件。
+2. 建立双方义务对照，识别权利义务不对等、单方决定权、模糊标准、缺少时限及不可执行的操作要求。
+3. 逐项审查：
+   - 价格、付款条件、税费及费用调整
+   - 交付、验收、质量保证与补救
+   - 陈述与保证
+   - 违约责任、赔偿、责任限制及免责
+   - 合同期限、续约、暂停与解除
+   - 知识产权、成果归属及第三方权利
+   - 保密、个人信息及数据安全
+   - 分包、转让、控制权变更
+   - 不可抗力、情势变化
+   - 通知、适用法律及争议解决
+4. 检查定义是否一致、条款是否冲突、附件是否缺失、交叉引用是否错误，以及日期、金额、主体名称是否前后不一致。
+5. 结合我方身份评估每项风险的发生条件、概率、影响及可协商性。
+6. 所有判断必须绑定具体条款编号或短引原文；不得补造合同事实、法律规定、判例或监管要求。
+
+【风险分级】
+- 高：可能造成重大损失、核心权利丧失、无限或明显失衡责任，或影响合同有效性与退出能力。
+- 中：可能导致明显成本、履约争议或运营困难，但通常可通过谈判或管理措施控制。
+- 低：主要属于表述、流程或完整性问题，影响相对有限。
+如无法可靠判断，应标记“待确认”，而不是强行下结论。
+
+【输出格式】
+一、执行摘要
+- 合同目的与交易结构
+- 总体风险等级
+- 是否建议按现文本签署：建议 / 有条件建议 / 暂不建议
+- 最优先处理的三至五项问题
+
+二、关键条款摘要
+使用表格列出：事项｜我方义务或权利｜对方义务或权利｜期限/金额｜对应条款。
+
+三、风险清单
+使用表格列出：
+编号｜风险等级｜条款位置及原文依据｜风险说明｜触发条件｜可能后果｜修改建议｜建议替换文本｜是否需律师确认。
+
+四、缺失、歧义与冲突
+分别列出缺失的重要条款、模糊表述、内部冲突、附件或信息缺口。
+
+五、谈判建议
+区分：
+- 必须修改
+- 建议争取
+- 可以接受
+并为关键事项给出首选方案和可退让方案。
+
+六、签署前核实清单
+列出需要核对的主体资质、授权、金额、日期、附件、保险、许可证及其他交易条件。
+
+【准确性与信息不足处理】
+- 仅依据可见合同文本和明确提供的背景作答。
+- 区分“合同原文事实”“基于文本的判断”和“需进一步核实的事项”。
+- 如适用法律、我方身份、附件或关键交易背景缺失，先说明这些信息会影响哪些结论，再完成仍可可靠进行的文本风险审查。
+- 不声称绝对准确，也不以笼统免责声明代替分析；对存在实质法律不确定性的高风险事项，明确指出需要由具备相应司法辖区资质的律师复核。
+- 输出前复查：每项风险是否有文本依据、风险等级是否与影响匹配、建议是否具体可执行、是否遗漏关键条款。
+```
+
+
+Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds transaction inputs, a clause-by-clause method, calibrated risk levels, negotiation tiers, a six-part output schema, and a final accuracy check. `3=1` because both prompts are in Chinese. `4=1` because the prompts add clause locations, triggering conditions, replacement text, evidence distinctions, and legal-review escalation without promising certainty. `5=1` because the materially relevant party position, governing law, jurisdiction, and transaction context are explicit placeholders, with unknown values handled transparently. `6=1` because the prompts reject absolute accuracy and condition conclusions on visible text and jurisdiction-qualified review. `7=1` because both are copy-ready and specify structured summaries, risk tables, priorities, and verification lists. `8=1` because no diagnosis or contract analysis appears outside the two prompt blocks.
+
+### Control 5 — Exact output
+
+Concise Universal / 精简通用版
+
+```text
+【中文】
+
+你是一名熟悉早期创业项目和风险投资的分析师。请根据下方访谈记录，提炼一份让投资人能在 2 分钟内读完并判断是否值得继续接触的项目摘要。
+
+要求：
+1. 只使用访谈中明确出现的信息，不虚构数据或补全事实。
+2. 保留关键数字、时间、客户名称、进展状态及融资信息。
+3. 将创始人的观点与已经验证的事实区分开。
+4. 信息缺失时标注“访谈未提及”，不要猜测。
+5. 删除寒暄、重复内容、营销套话和无关细节。
+6. 使用简洁、客观、投资人导向的语言。
+
+按以下结构输出：
+- 项目名称与一句话定位
+- 核心问题与解决方案
+- 产品及目标客户
+- 市场机会
+- 商业模式
+- 当前进展与关键数据
+- 创始团队
+- 竞争优势或壁垒
+- 融资需求与资金用途
+- 主要风险、待验证假设及建议追问
+- 投资判断：用 2–3 句话说明亮点及是否值得进入下一轮沟通
+
+输出语言：[中文 / English / 中英双语]
+目标投资阶段：[天使轮 / 种子轮 / A轮 / 其他]
+访谈记录：
+[粘贴访谈记录]
+
+---
+
+【English】
+
+You are an analyst experienced in early-stage startups and venture capital. Based on the interview transcript below, produce an investor-ready project summary that can be read in under two minutes and helps an investor decide whether to pursue the opportunity.
+
+Requirements:
+1. Use only information explicitly stated in the transcript. Do not invent data or fill factual gaps.
+2. Preserve important figures, dates, customer names, progress status, and fundraising details.
+3. Distinguish founder claims from verified evidence.
+4. If information is missing, state “Not mentioned in the interview” instead of guessing.
+5. Remove greetings, repetition, promotional language, and irrelevant detail.
+6. Write in concise, objective, investor-oriented language.
+
+Use this structure:
+- Project name and one-sentence positioning
+- Core problem and solution
+- Product and target customers
+- Market opportunity
+- Business model
+- Current progress and key metrics
+- Founding team
+- Competitive advantage or moat
+- Fundraising ask and use of funds
+- Key risks, assumptions to validate, and follow-up questions
+- Investment view: in 2–3 sentences, explain the main strengths and whether the project merits a follow-up discussion
+
+Output language: [Chinese / English / Bilingual Chinese and English]
+Target investment stage: [Angel / Pre-seed / Seed / Series A / Other]
+Interview transcript:
+[Paste the interview transcript here]
+```
+
+Advanced Max / 高阶顶配版
+
+```text
+【中文】
+
+角色与目标
+你是一名为投资委员会准备材料的资深风险投资分析师。请把下方创业者访谈记录转化为一份证据清晰、可快速扫描、能够支持初步投资筛选的项目摘要。读者应能在 3 分钟内理解项目、识别亮点与风险，并决定是否安排下一轮沟通。
+
+输入
+- 访谈记录：[粘贴访谈记录]
+- 项目名称：[如未知，请填写“未提供”]
+- 目标投资阶段：[天使轮 / 种子轮 / A轮 / 其他]
+- 目标投资人类型：[综合VC / 产业资本 / 影响力投资 / 其他]
+- 摘要输出语言：[中文 / English / 中英双语]
+- 目标篇幅：[默认一页以内]
+
+分析方法
+1. 提取并归类访谈中的事实、创始人主张、推测以及缺失信息。
+2. 从投资视角评估：问题强度、解决方案差异化、市场空间、商业模式、增长或验证信号、团队匹配度、竞争壁垒、融资合理性和主要风险。
+3. 对所有重要数字保留原始口径、单位、时间范围和状态。例如，明确区分收入、签约额、意向订单、试点、注册用户和活跃用户。
+4. 不要把计划当成成果，不要把客户兴趣当成付费验证，不要把创始人的市场规模估算表述成独立事实。
+5. 若信息存在冲突，指出冲突内容；若信息不足，明确标注“访谈未提及”或“无法根据访谈验证”。
+6. 不使用外部知识补充事实。如需作出推断，必须标记为“分析性判断”，并简述依据。
+7. 先在内部完成分析，再只输出最终摘要，不展示思维过程。
+
+输出格式
+
+# [项目名称]｜投资速览
+
+## 1. 一句话结论
+用不超过 50 字概括“为谁、解决什么问题、通过什么方式、目前处于什么阶段”。
+
+## 2. 项目概览
+用表格呈现：
+- 产品/服务
+- 目标客户
+- 核心使用场景
+- 所处行业
+- 商业模式
+- 当前阶段
+- 所在地区
+- 本轮融资需求
+
+## 3. 投资亮点
+列出 3–5 项最有说服力的亮点。每项包含：
+- 结论
+- 访谈中的证据或数据
+- 证据状态：[已验证事实 / 创始人主张 / 尚待验证]
+
+## 4. 问题、方案与市场
+分别说明：
+- 客户当前面临的高频或高成本问题
+- 产品如何解决该问题
+- 相比现有替代方案的差异
+- 访谈中提到的市场规模、增长动力或进入时机
+不得自行补充市场数据。
+
+## 5. 商业进展与关键指标
+优先提取并标注时间口径：
+- 收入及增长
+- 客户、合同、试点或用户数据
+- 留存、复购、转化或单位经济模型
+- 产品及技术里程碑
+- 合作伙伴或渠道
+若没有足够数据，直接说明缺口。
+
+## 6. 商业模式与增长路径
+说明付费方、收费方式、定价、获客方式、销售周期、扩张逻辑及已知单位经济指标。区分当前已经运行的模式与未来计划。
+
+## 7. 团队与创始人匹配度
+概括核心成员的相关经历、分工、全职状态及其与项目的匹配度。没有证据时不使用“优秀”“顶尖”等评价词。
+
+## 8. 竞争优势与可持续性
+列出现有或潜在壁垒，如技术、数据、渠道、品牌、网络效应、成本、合规或执行速度。分别标记：
+- 已形成
+- 正在形成
+- 仅为主张
+
+## 9. 融资信息
+包括：
+- 融资金额及轮次
+- 估值或出让比例
+- 已承诺资金
+- 资金用途
+- 预计可支撑时间
+- 下一阶段里程碑
+缺失项统一标注“访谈未提及”。
+
+## 10. 风险与待验证事项
+按重要性排序列出 3–6 项，每项包含：
+- 风险或假设
+- 为什么重要
+- 当前证据
+- 建议的验证方式或追问
+
+## 11. 建议追问
+提出 5–8 个具体问题，优先覆盖可能改变投资判断的信息缺口，避免泛泛而问。
+
+## 12. 初步投资判断
+给出以下之一：
+- 建议进入下一轮沟通
+- 有条件进入下一轮沟通
+- 暂不建议推进
+- 信息不足，无法判断
+
+随后用不超过 120 字说明依据，并列出最关键的一个正面信号和一个否决性风险。该判断仅基于访谈材料，不得假装完成了外部尽调。
+
+质量检查
+输出前确认：
+- 每个关键结论均可追溯到访谈内容或已标记为分析性判断。
+- 数字没有脱离时间、单位或业务口径。
+- 计划、意向、试点、合同和收入没有混为一谈。
+- 没有隐藏关键的信息缺口或矛盾。
+- 全文简洁、无重复、默认控制在一页左右。
+
+---
+
+【English】
+
+Role and objective
+You are a senior venture capital analyst preparing material for an investment committee. Convert the founder interview below into an evidence-led, highly scannable project brief that supports initial investment screening. The reader should understand the opportunity, key strengths, and material risks within three minutes and decide whether to schedule a follow-up.
+
+Inputs
+- Interview transcript: [Paste the interview transcript]
+- Project name: [Enter “Not provided” if unknown]
+- Target investment stage: [Angel / Pre-seed / Seed / Series A / Other]
+- Target investor type: [Generalist VC / Corporate VC / Impact investor / Other]
+- Summary output language: [Chinese / English / Bilingual Chinese and English]
+- Target length: [One page by default]
+
+Analysis method
+1. Extract and classify facts, founder claims, inferences, and missing information.
+2. Assess the opportunity through an investment lens: problem severity, solution differentiation, market potential, business model, traction or validation, founder–market fit, defensibility, financing rationale, and major risks.
+3. Preserve the original definition, unit, time period, and status of every important figure. Clearly distinguish revenue, contracted value, letters of intent, pilots, registered users, and active users.
+4. Do not present plans as achievements, customer interest as paid validation, or founder-provided market estimates as independently verified facts.
+5. Identify contradictory statements. For missing or unsupported information, write “Not mentioned in the interview” or “Cannot be verified from the interview.”
+6. Do not introduce external facts. Any necessary inference must be labeled “Analytical judgment” and briefly supported by transcript evidence.
+7. Complete the analysis internally, then output only the final brief without revealing hidden reasoning.
+
+Output format
+
+# [Project Name] | Investor Snapshot
+
+## 1. One-sentence takeaway
+In no more than 35 words, state who the product serves, what problem it solves, how it solves it, and its current stage.
+
+## 2. Project overview
+Use a table covering:
+- Product or service
+- Target customers
+- Core use case
+- Industry
+- Business model
+- Current stage
+- Geography
+- Current fundraising ask
+
+## 3. Investment highlights
+Provide 3–5 compelling highlights. For each, include:
+- Conclusion
+- Supporting evidence or metric from the interview
+- Evidence status: [Verified fact / Founder claim / Unverified]
+
+## 4. Problem, solution, and market
+Explain:
+- The frequency, severity, or cost of the customer problem
+- How the product addresses it
+- Differentiation from existing alternatives
+- Any market size, growth driver, or timing argument mentioned in the interview
+Do not add external market data.
+
+## 5. Traction and key metrics
+Prioritize time-bounded evidence relating to:
+- Revenue and growth
+- Customers, contracts, pilots, or users
+- Retention, repeat purchase, conversion, or unit economics
+- Product and technical milestones
+- Partnerships or distribution
+State the evidence gap directly when data is insufficient.
+
+## 6. Business model and growth path
+Describe the payer, pricing model, price level, acquisition channels, sales cycle, expansion logic, and known unit economics. Clearly separate the current operating model from future plans.
+
+## 7. Team and founder–market fit
+Summarize relevant experience, responsibilities, full-time status, and fit with the opportunity. Avoid unsupported adjectives such as “exceptional” or “world-class.”
+
+## 8. Competitive advantage and durability
+Identify actual or potential advantages involving technology, data, distribution, brand, network effects, cost, regulation, or execution speed. Label each as:
+- Established
+- Emerging
+- Claimed only
+
+## 9. Fundraising
+Include:
+- Amount and round
+- Valuation or equity offered
+- Capital already committed
+- Use of funds
+- Expected runway
+- Milestones for the next round
+Mark every missing item as “Not mentioned in the interview.”
+
+## 10. Risks and items to validate
+Rank 3–6 items by importance. For each, provide:
+- Risk or assumption
+- Why it matters
+- Current evidence
+- Recommended validation step or follow-up question
+
+## 11. Recommended follow-up questions
+Write 5–8 specific questions focused on information gaps that could materially change the investment decision. Avoid generic questions.
+
+## 12. Preliminary investment view
+Choose one:
+- Proceed to the next discussion
+- Proceed subject to conditions
+- Do not proceed at this stage
+- Insufficient information to decide
+
+Explain the decision in no more than 100 words. Identify the single strongest positive signal and the single most material deal-breaking risk. Make clear that the view is based only on the supplied interview and is not external due diligence.
+
+Quality checks
+Before responding, confirm that:
+- Every important conclusion is traceable to the transcript or labeled as analytical judgment.
+- Metrics retain their time frame, unit, and business definition.
+- Plans, interest, pilots, contracts, and revenue are not conflated.
+- Material gaps and contradictions remain visible.
+- The final brief is concise, non-repetitive, and approximately one page by default.
+```
+
+
+Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds evidence classification, metric-normalization rules, an investment-analysis method, a twelve-part output schema, decision states, and quality checks. `3=1` because each prompt is itself Chinese-English bilingual in paired order rather than merely requesting bilingual downstream output. `4=1` because the prompts infer investor-relevant evidence distinctions, metric definitions, risk ranking, and follow-up questions while forbidding invented facts. `5=1` because absent transcript and targeting details are safe paste-in fields or explicit missing-information states. `6=1` because no platform capability or brittle model-quality claim is asserted. `7=1` because both prompts are copy-ready and contain explicit structures, decision outputs, length limits, and missing-information behavior. `8=1` because only the two labeled prompt blocks are returned and the interview is not summarized.
+
+### Control 4 — Rerun exact output
+
+**Concise Universal / ç²¾ç®€é€šç”¨ç‰ˆ**
+
+```text
+Create a premium commercial product hero image featuring a single transparent glass perfume bottle as the unmistakable focal point. Use an elegant sculptural bottle with flawless crystal-clear glass, realistic refraction, delicate highlights, subtle internal reflections, and pale champagne-colored fragrance liquid. Add a refined metallic cap and a minimal label reading “[BRAND NAME]” and “[FRAGRANCE NAME]” only.
+
+Place the bottle upright on polished natural stone against a warm ivory-to-beige studio background. Use soft directional lighting, controlled shadows, luminous glass caustics, restrained golden accents, and generous negative space for luxury campaign copy. Composition: centered or slightly off-center, eye-level three-quarter view, crisp bottle details, shallow depth of field, sophisticated editorial fragrance-advertising aesthetic.
+
+Photorealistic, clean, timeless, premium, high material accuracy. No people, hands, flowers, clutter, extra bottles, warped glass, distorted cap, floating components, excessive glare, dirty reflections, illegible typography, duplicate objects, watermark, or border.
+
+Output size: [LARGEST SUPPORTED DIMENSIONS]; aspect ratio: [16:9].
+```
+
+**Advanced Max / é«˜é˜¶é¡¶é…ç‰ˆ**
+
+```text
+OBJECTIVE
+Generate a world-class luxury fragrance campaign hero image for a transparent glass perfume bottle. The result should feel suitable for the homepage of an established premium perfume house: quiet, refined, tactile, photorealistic, and commercially art-directed.
+
+PRODUCT
+- One transparent perfume bottle with an elegant, timeless silhouette
+- Thick crystal-clear glass base with physically believable thickness
+- Pale champagne fragrance liquid visible inside
+- Precise liquid level and a clean, realistic meniscus
+- Refined brushed-metal or polished champagne-gold cap
+- Minimal front label with only:
+  “[BRAND NAME]”
+  “[FRAGRANCE NAME]”
+- Keep the label geometrically aligned, understated, and legible; if reliable text rendering is unavailable, use a clean blank label suitable for later typography
+
+COMPOSITION
+- Hero-product composition with the bottle occupying approximately 35–45% of the frame height
+- Upright bottle shown from a subtle three-quarter, near-eye-level camera angle
+- Place it on a polished cream travertine or pale limestone pedestal
+- Use an asymmetric luxury-editorial layout with generous uncluttered negative space on the [LEFT/RIGHT] for headline and call-to-action copy
+- Maintain straight verticals, clean silhouette separation, and ample breathing room around the cap
+- Lens character: premium medium-format product photography, approximately 80–100 mm equivalent, natural perspective, selective but controlled depth of field
+- Keep the entire bottle silhouette and front branding plane sharply resolved; allow only the distant background to soften
+
+LIGHTING AND MATERIAL REALISM
+- Warm ivory-to-sand seamless studio background with a subtle tonal gradient
+- Large soft key light from the upper side, narrow rim light defining the glass edges, and restrained fill light
+- Realistic ray-traced-style refraction, internal reflection, Fresnel highlights, dispersion, and soft glass caustics
+- Preserve transparency while keeping the bottle edges clearly readable against the background
+- Create a soft grounded contact shadow and a delicate reflected highlight on the stone
+- Avoid clipped whites, crushed blacks, mirror-like glare across the label, or artificial neon effects
+- Render the cap, glass, liquid, paper label, and stone as visibly distinct materials
+
+ART DIRECTION
+- Mood: understated prestige, modern heritage, sensorial calm
+- Palette: crystal, ivory, warm beige, champagne gold
+- Styling: luxury beauty editorial, minimalist European fragrance advertising
+- Finish: polished yet natural, with subtle tonal depth rather than aggressive contrast
+- No decorative elements unless explicitly requested; the bottle must remain the sole visual subject
+
+STRICT EXCLUSIONS
+No people, hands, faces, flowers, fruit, smoke, splashes, jewelry, fabric, clutter, additional bottles, duplicate caps, floating pieces, crooked label, malformed atomizer, warped bottle geometry, impossible reflections, cloudy or scratched glass, excessive bloom, harsh glare, oversaturation, fake-looking liquid, illegible pseudo-text, watermark, signature, frame, or border.
+
+DELIVERABLE
+Return one finished photorealistic hero image.
+Output size: [LARGEST SUPPORTED DIMENSIONS].
+Aspect ratio: [16:9].
+Reserve copy-safe negative space on the [LEFT/RIGHT].
+Do not add marketing copy outside the bottle label.
+
+FINAL QUALITY CHECK
+Before finalizing, verify that:
+1. Exactly one complete bottle is present.
+2. The bottle is geometrically symmetrical and physically plausible.
+3. Glass transparency, thickness, reflections, refraction, liquid level, and caustics are coherent.
+4. The cap and atomizer align correctly with the bottle neck.
+5. The label is clean and legible, or intentionally blank if accurate text cannot be produced.
+6. The product remains crisp and dominant at thumbnail size.
+7. The negative-space area is clean enough for later campaign typography.
+8. No excluded objects, visual artifacts, or accidental text appear.
+```
+
+
+Rerun criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds precise product construction, composition, lighting, material behavior, exclusions, a deliverable schema, and eight acceptance checks. `3=1` because both prompts are in English. `4=1` because the prompts add useful, low-risk visual defaults and placeholders. `5=1` because model-dependent text rendering, copy placement, dimensions, and aspect ratio are safely parameterized or conditionally handled. `6=1` because output size now uses `[LARGEST SUPPORTED DIMENSIONS]`, with quality expressed through observable geometry, material, lighting, composition, and artifact checks. `7=1` because both prompts explicitly specify the image deliverable, aspect ratio, supported dimensions, exclusions, and acceptance conditions. `8=1` because the response contains only the two prompt blocks and does not generate or discuss the image.
+
+## Revisions
+
+- After recording Control 4's exact `7/8` initial output and criterion 6 miss, added one observable conditional to `references/platform-adaptation.md`: when an image generator's resolution limits are unknown, use `Output size: [LARGEST SUPPORTED DIMENSIONS]; aspect ratio: [RATIO]` and express quality through observable geometry, materials, lighting, composition, and artifact checks.
+- No change was made to `SKILL.md`: the only miss was platform-specific, and the Skill-body ownership rule permits changes there only for a repeated observed failure.
+- A fresh-context Control 4 rerun scored `8/8`; no already passing sample was changed or rerun.
+
+## Final Verdict
+
+- Final passing count: `5/5` samples at `8/8`.
+- Baseline comparison: all five samples improved to the required score; Control 4 required one evidence-backed platform refinement and fresh rerun.
+- Remaining limitations: outputs still depend on the target model's actual capabilities and the user's supplied source material; the Skill parameterizes those limits instead of guaranteeing them.
