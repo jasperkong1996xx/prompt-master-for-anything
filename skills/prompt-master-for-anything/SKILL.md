@@ -17,6 +17,8 @@ Extract the goal, audience, supplied inputs, language mode, target platform, con
 
 Enter this state only when a missing decision would materially change the goal, deliverable, risk, or strategy and a placeholder would make the prompt unsafe or unusable. Always clarify before inferring a choice that changes cost, legal position, security posture, publication, external communication, destructive action, or strategic intent.
 
+When several material decisions are unresolved, combine them into the single question and name every decision explicitly. Do not silently omit one material choice while asking about another; for example, a paid campaign question must cover both the allowed platform and the approved budget when both are unknown.
+
 Output exactly one focused question and wait. Do not output prompt blocks, options, commentary, or a partial result in this state. After the answer, evaluate the two states again.
 
 ### State B: Compile
