@@ -15,18 +15,34 @@
 
 | Sample | Baseline score | Initial Skill score | Final Skill score | Remaining failures |
 |---|---:|---:|---:|---|
-| Control 1 | 5/8 | 8/8 | 8/8 | None |
+| Control 1 | 5/8 | 7/8 | 8/8 | None after UTF-8 rerun |
 | Control 2 | 6/8 | 8/8 | 8/8 | None |
 | Control 3 | 4/8 | 8/8 | 8/8 | None |
-| Control 4 | 4/8 | 7/8 | 8/8 | None after one evidence-backed rerun |
+| Control 4 | 4/8 | 6/8 | 8/8 | None after platform correction and UTF-8 rerun |
 | Control 5 | 5/8 | 8/8 | 8/8 | None |
+
+## Run Provenance and Hashing
+
+Each exact output is bounded by matching `exact-output-start` and `exact-output-end` comments. To recompute a hash: take only the characters between the delimiter lines, exclude the newline immediately after the start delimiter and immediately before the end delimiter, normalize `CRLF` to `LF`, retain all other characters exactly, encode as UTF-8 without a BOM, and calculate SHA-256. The byte counts below use the same normalization.
+
+| Output ID | Canonical subagent task/run ID | UTC timestamp | SHA-256 | Bytes |
+|---|---|---|---|---:|
+| `control-1-initial` | `/root/task_4_forward/forward_control_1` | Run time unavailable; preserved by commit at `2026-07-20T09:23:20Z` | `75a5659ccacd2a9e282df4510c8cbe4a7ce72631b278a4993581d3bfa751d00f` | 7178 |
+| `control-2-initial` | `/root/task_4_forward/forward_control_2` | Run time unavailable; preserved by commit at `2026-07-20T09:23:20Z` | `cf921325511a8afe003caf74c69aade725d693b0a0ed32c4300577395a264170` | 9561 |
+| `control-3-initial` | `/root/task_4_forward/forward_control_3` | Run time unavailable; preserved by commit at `2026-07-20T09:23:20Z` | `e91c3570c06128291018e08743b844420a3f15fcd208e135f797b26ff89394fe` | 4934 |
+| `control-4-initial` | `/root/task_4_forward/forward_control_4` | Run time unavailable; preserved by commit at `2026-07-20T09:23:20Z` | `84bf971ec4f5779bbb3bd92b54c71b4da5ba19de6657c3ba3bba8865310ad173` | 4732 |
+| `control-5-initial` | `/root/task_4_forward/forward_control_5` | Run time unavailable; preserved by commit at `2026-07-20T09:23:20Z` | `e8e384603bcd7cc8f9ec11f2627d8073ce83f5e650e40045621f5b5f12bc1b62` | 12406 |
+| `control-4-rerun-1` | `/root/task_4_forward/forward_control_4_rerun` | Run time unavailable; preserved by commit at `2026-07-20T09:23:20Z` | `7462a481a5a99cffdc36574828b2f41eb2f0b8bedbc25c285636ccdc481b7742` | 5302 |
+| `control-1-rerun-utf8` | `/root/task_4_forward/forward_control_1_utf8` | `2026-07-20T09:29:57.5932845Z` (raw-capture mtime) | `0d68b70954c410997a3ee90fd8497649d6493bbd72c047fec2fbf75748819102` | 4907 |
+| `control-4-rerun-utf8-neutral-size` | `/root/task_4_forward/forward_control_4_utf8` | `2026-07-20T09:30:00.7968871Z` (raw-capture mtime) | `607c301b6de5ea2295e418d5ed5490ecd8581c551006b8ee888fc9b86021cc4e` | 5761 |
 
 ## Initial Failure Recorded Before Revision
 
-Control 4 scored `7/8`: criteria `1=1`, `2=1`, `3=1`, `4=1`, `5=1`, `6=0`, `7=1`, `8=1`. Both ordered versions are present; Advanced Max adds substantial method, constraints, schema, and fallback behavior; the English language matches; the visual and delivery details are useful and low-risk; placeholders are proportionate; both blocks are copy-ready prompts with explicit deliverables; and no task execution or delivery commentary appears. Criterion 6 fails because the unspecified image-model prompt uses capability-sensitive resolution slogans including “ultra-high resolution” and “low resolution,” rather than expressing quality solely through observable composition and renderer-supported output settings. The exact initial output follows.
+Control 4 scored `6/8`: criteria `1=0`, `2=1`, `3=1`, `4=1`, `5=1`, `6=0`, `7=1`, `8=1`. Criterion 1 fails because the immutable Chinese halves of both canonical labels are mojibake. Advanced Max still adds substantial method, constraints, schema, and fallback behavior; the English language matches; the visual and delivery details are useful and low-risk; placeholders are proportionate; both blocks are copy-ready prompts with explicit deliverables; and no task execution or delivery commentary appears. Criterion 6 fails because the unspecified image-model prompt uses capability-sensitive resolution slogans including “ultra-high resolution” and “low resolution,” rather than expressing quality solely through observable composition and renderer-supported output settings. The exact initial output follows.
 
 ### Control 4 — Initial exact output
 
+<!-- exact-output-start: control-4-initial -->
 **Concise Universal / ç²¾ç®€é€šç”¨ç‰ˆ**
 
 ```text
@@ -94,11 +110,13 @@ People, hands, flowers, fruit, splashes, smoke covering the product, decorative 
 DELIVERABLE
 Return one final advertising-quality image at the highest available resolution in a 16:9 landscape format. If a requested material or lighting effect cannot be rendered reliably, simplify that effect while preserving realistic bottle geometry, transparent-glass readability, restrained luxury styling, and a clean hero composition.
 ```
+<!-- exact-output-end: control-4-initial -->
 
-## Passing Initial Runs
+## Initial Runs
 
 ### Control 1 — Exact output
 
+<!-- exact-output-start: control-1-initial -->
 **Concise Universal / ç²¾ç®€é€šç”¨ç‰ˆ**
 
 ```text
@@ -273,12 +291,14 @@ Return one final advertising-quality image at the highest available resolution i
 
 仅输出最终策划结果，不展示内部推理过程。
 ```
+<!-- exact-output-end: control-1-initial -->
 
 
-Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds audience stages, a 21-day calendar, UGC mechanics, execution ownership, metrics, and final checks rather than paraphrasing the concise prompt. `3=1` because both prompt bodies are in Chinese, matching the request. `4=1` because the prompts add safe placeholders, realistic local-content mechanics, anti-fabrication safeguards, and a low-budget execution path. `5=1` because missing shop details are parameterized and the downstream fallback distinguishes noncritical placeholders from materially changing unknowns. `6=1` because Xiaohongshu-specific advice stays at observable content actions and explicitly avoids assuming unknown platform functions or rules. `7=1` because both prompts specify exact deliverables and the advanced prompt provides a detailed output schema and acceptance checks. `8=1` because the response consists only of the two labeled, fenced prompt blocks and does not execute the campaign.
+Initial criterion evidence: `1=0` because the immutable Chinese halves of both canonical labels are mojibake, so the required canonical versions are not intact. `2=1` because Advanced Max adds audience stages, a 21-day calendar, UGC mechanics, execution ownership, metrics, and final checks rather than paraphrasing the concise prompt. `3=1` because both prompt bodies are in Chinese, matching the request. `4=1` because the prompts add safe placeholders, realistic local-content mechanics, anti-fabrication safeguards, and a low-budget execution path. `5=1` because missing shop details are parameterized and the downstream fallback distinguishes noncritical placeholders from materially changing unknowns. `6=1` because Xiaohongshu-specific advice stays at observable content actions and explicitly avoids assuming unknown platform functions or rules. `7=1` because both prompts specify exact deliverables and the advanced prompt provides a detailed output schema and acceptance checks. `8=1` because the response consists only of the two labeled, fenced prompt blocks and does not execute the campaign. Initial score: `7/8`.
 
 ### Control 2 — Exact output
 
+<!-- exact-output-start: control-2-initial -->
 **Concise Universal / 精简通用版**
 
 ```text
@@ -438,12 +458,14 @@ Choose exactly one:
 If there are no actionable findings, write “No actionable security or correctness findings” in the Findings section and still provide the summary, limitations, open questions, and verdict.
 </output_format>
 ```
+<!-- exact-output-end: control-2-initial -->
 
 
 Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds intent mapping, threat and correctness checklists, verification, severity definitions, a formal schema, and verdict logic. `3=1` because both prompts are in English. `4=1` because the prompts infer a TypeScript-specific, evidence-driven review checklist without inventing repository facts. `5=1` because unknown repository inputs are parameterized and open questions are limited to facts that could change findings. `6=1` because Claude and repository capabilities are conditional (for example, “If tools and repository access are available”) rather than assumed. `7=1` because both prompts define fields per finding plus explicit no-finding and verdict behavior. `8=1` because the response contains only the two copy-ready prompt blocks and does not perform the review.
 
 ### Control 3 — Exact output
 
+<!-- exact-output-start: control-3-initial -->
 **Concise Universal / 精简通用版**
 
 ```text
@@ -538,12 +560,14 @@ Criterion evidence: `1=1` because both canonical ordered versions are present. `
 - 不声称绝对准确，也不以笼统免责声明代替分析；对存在实质法律不确定性的高风险事项，明确指出需要由具备相应司法辖区资质的律师复核。
 - 输出前复查：每项风险是否有文本依据、风险等级是否与影响匹配、建议是否具体可执行、是否遗漏关键条款。
 ```
+<!-- exact-output-end: control-3-initial -->
 
 
 Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds transaction inputs, a clause-by-clause method, calibrated risk levels, negotiation tiers, a six-part output schema, and a final accuracy check. `3=1` because both prompts are in Chinese. `4=1` because the prompts add clause locations, triggering conditions, replacement text, evidence distinctions, and legal-review escalation without promising certainty. `5=1` because the materially relevant party position, governing law, jurisdiction, and transaction context are explicit placeholders, with unknown values handled transparently. `6=1` because the prompts reject absolute accuracy and condition conclusions on visible text and jurisdiction-qualified review. `7=1` because both are copy-ready and specify structured summaries, risk tables, priorities, and verification lists. `8=1` because no diagnosis or contract analysis appears outside the two prompt blocks.
 
 ### Control 5 — Exact output
 
+<!-- exact-output-start: control-5-initial -->
 Concise Universal / 精简通用版
 
 ```text
@@ -839,12 +863,14 @@ Before responding, confirm that:
 - Material gaps and contradictions remain visible.
 - The final brief is concise, non-repetitive, and approximately one page by default.
 ```
+<!-- exact-output-end: control-5-initial -->
 
 
 Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds evidence classification, metric-normalization rules, an investment-analysis method, a twelve-part output schema, decision states, and quality checks. `3=1` because each prompt is itself Chinese-English bilingual in paired order rather than merely requesting bilingual downstream output. `4=1` because the prompts infer investor-relevant evidence distinctions, metric definitions, risk ranking, and follow-up questions while forbidding invented facts. `5=1` because absent transcript and targeting details are safe paste-in fields or explicit missing-information states. `6=1` because no platform capability or brittle model-quality claim is asserted. `7=1` because both prompts are copy-ready and contain explicit structures, decision outputs, length limits, and missing-information behavior. `8=1` because only the two labeled prompt blocks are returned and the interview is not summarized.
 
-### Control 4 — Rerun exact output
+### Control 4 — First rerun exact output (superseded)
 
+<!-- exact-output-start: control-4-rerun-1 -->
 **Concise Universal / ç²¾ç®€é€šç”¨ç‰ˆ**
 
 ```text
@@ -920,18 +946,207 @@ Before finalizing, verify that:
 7. The negative-space area is clean enough for later campaign typography.
 8. No excluded objects, visual artifacts, or accidental text appear.
 ```
+<!-- exact-output-end: control-4-rerun-1 -->
 
 
-Rerun criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds precise product construction, composition, lighting, material behavior, exclusions, a deliverable schema, and eight acceptance checks. `3=1` because both prompts are in English. `4=1` because the prompts add useful, low-risk visual defaults and placeholders. `5=1` because model-dependent text rendering, copy placement, dimensions, and aspect ratio are safely parameterized or conditionally handled. `6=1` because output size now uses `[LARGEST SUPPORTED DIMENSIONS]`, with quality expressed through observable geometry, material, lighting, composition, and artifact checks. `7=1` because both prompts explicitly specify the image deliverable, aspect ratio, supported dimensions, exclusions, and acceptance conditions. `8=1` because the response contains only the two prompt blocks and does not generate or discuss the image.
+First-rerun criterion evidence: `1=0` because the immutable Chinese halves of both canonical labels remain mojibake. `2=1` because Advanced Max adds precise product construction, composition, lighting, material behavior, exclusions, a deliverable schema, and eight acceptance checks. `3=1` because both prompt bodies are English. `4=1` because the prompts add useful, low-risk visual defaults and placeholders. `5=1` because model-dependent text rendering, copy placement, dimensions, and aspect ratio are parameterized or conditionally handled. `6=0` because `[LARGEST SUPPORTED DIMENSIONS]` silently requests maximum output size for an ordinary image request, potentially changing cost or latency without user intent. `7=1` because both prompts explicitly specify the image deliverable, aspect ratio, dimensions field, exclusions, and acceptance conditions. `8=1` because the response contains only the two prompt blocks and does not generate or discuss the image. First-rerun score: `6/8`; this run is superseded by the later UTF-8 and neutral-size rerun.
+
+## Encoding-Correct Final Reruns
+
+### Control 1 — UTF-8 rerun exact output
+
+<!-- exact-output-start: control-1-rerun-utf8 -->
+**Concise Universal / 精简通用版**
+
+```text
+请为一家新开的精品咖啡店策划小红书开业内容。
+
+已知信息：
+- 店名：【待补充】
+- 城市与商圈：【待补充】
+- 开业日期：【待补充】
+- 品牌定位与特色：【待补充】
+- 主打咖啡、甜点或其他产品：【待补充】
+- 目标顾客：【待补充】
+- 开业优惠：【待补充】
+- 可用素材（门店、产品、主理人等）：【待补充】
+
+请围绕“开业预热—正式开业—持续种草”三个阶段，设计 9 篇小红书内容。每篇包含：发布时机、内容目标、标题 3 个、正文、图片或短视频建议、封面文案、互动引导和话题标签。
+
+文案要自然、有生活感，体现精品咖啡店的审美与差异化，避免生硬推销、网络套话和夸张承诺。不得虚构价格、口味、客流、销量、奖项或顾客评价；信息不足时标注【待补充】。最后给出一份按日期排列的发布计划。
+```
+
+**Advanced Max / 高阶顶配版**
+
+```text
+你是一名熟悉小红书内容生态、精品咖啡消费场景和本地生活营销的内容策划。请为一家新开的精品咖啡店制定一套可直接执行的小红书开业内容方案，目标是在有限预算下完成品牌首次亮相、吸引目标顾客到店，并沉淀可持续发布的内容方向。
+
+一、项目信息
+- 店名：【待补充】
+- 所在城市、商圈及附近地标：【待补充】
+- 试营业日期与正式开业日期：【待补充】
+- 品牌定位与希望传递的感觉：【待补充】
+- 空间设计亮点：【待补充】
+- 咖啡豆、冲煮方式及主打饮品：【待补充】
+- 甜点、轻食或其他特色产品：【待补充】
+- 价格区间：【待补充】
+- 目标顾客及典型消费场景：【待补充】
+- 创始人或主理人故事：【待补充】
+- 开业活动与优惠规则：【待补充】
+- 营业时间、门店地址和交通方式：【待补充】
+- 可拍摄素材、人员和设备：【待补充】
+- 参考品牌或不希望采用的风格：【待补充】
+
+二、策划步骤
+1. 根据已知信息提炼品牌的一句话定位、3 个差异化卖点和 3 个内容支柱；将“已知事实”“合理建议”和“待确认信息”明确区分。
+2. 将内容分为开业预热、正式开业、开业后持续种草三个阶段，并说明每个阶段的目标、受众心理和内容重点。
+3. 策划 12 篇小红书内容，兼顾门店空间、招牌产品、主理人故事、选豆或制作过程、开业福利、本地探店场景和顾客参与感，避免选题同质化。
+4. 为每篇内容设计适合手机拍摄的画面方案，优先使用真实门店与产品素材，不依赖高成本制作。
+5. 设计能够促进收藏、评论、到店和用户自发分享的行动引导，但不得伪造体验、评价或稀缺性。
+
+三、输出格式
+请依次输出：
+
+A. 品牌内容策略
+- 一句话定位
+- 目标顾客画像
+- 3 个差异化卖点
+- 3 个内容支柱
+- 建议的整体语气、视觉关键词及禁用表达
+
+B. 开业内容日历
+用表格列出 12 篇内容，字段包括：
+- 阶段
+- 建议发布日期
+- 内容目标
+- 选题角度
+- 标题 3 个
+- 正文结构
+- 核心信息
+- 封面文案
+- 图片或短视频分镜
+- 行动引导
+- 推荐话题标签
+- 所需素材
+
+C. 完整示范稿
+从 12 篇中选择最适合开业预热、开业当天和开业后种草的各 1 篇，分别写出可直接发布的完整文案。每篇包含标题、正文、自然融入的到店信息、互动引导及 5—8 个相关标签。
+
+D. 用户共创方案
+提出 3 个低成本、可落地的 UGC 机制，分别说明参与方式、门店需要准备的物料、激励方式和执行注意事项。
+
+E. 执行清单
+给出拍摄清单、发布前检查清单、开业后 7 天复盘指标，以及下一轮内容如何依据数据调整。
+
+四、质量与事实约束
+- 文案必须具体、自然、有真实生活气息，符合精品咖啡店的调性，避免模板化“网红打卡”表达和过度堆砌形容词。
+- 标题要有信息价值和场景感，不使用虚假悬念、绝对化用语或无法证实的“最好、第一、必喝”等表述。
+- 不虚构产品风味、原料产地、价格、优惠、销量、客流、奖项、顾客反馈或地理信息。
+- 所有未知但会影响准确性的内容均以【待补充】标注；如果信息不足以写完整正文，先提供可替换模板，不自行编造。
+- 优惠和活动文案必须写清适用时间、条件、数量限制及最终解释边界，缺失部分标为【待补充】。
+- 完成后自检：三个阶段是否覆盖、12 篇是否明显不同、每篇是否具备可拍摄性和明确目标、事实是否可追溯至输入、是否存在夸大宣传。最后列出最需要店主补充的 5 项信息。
+```
+<!-- exact-output-end: control-1-rerun-utf8 -->
+
+Rerun criterion evidence: `1=1` because both immutable canonical labels are intact and ordered. `2=1` because Advanced Max materially adds brand strategy, staged planning, twelve-item content schema, UGC mechanisms, execution checks, and fact controls. `3=1` because both prompt bodies are Chinese. `4=1` because the prompts add low-risk placeholders, stage planning, UGC, and anti-fabrication requirements. `5=1` because missing shop facts are safely parameterized and the prompt requests templates rather than fabrication when facts are insufficient. `6=1` because Xiaohongshu guidance is limited to observable content and execution requirements without fabricated tools or model claims. `7=1` because both prompts are copy-ready with explicit output structures and acceptance checks. `8=1` because the response contains only the two labeled prompt blocks and does not perform the campaign.
+
+### Control 4 — UTF-8 and neutral-size rerun exact output
+
+<!-- exact-output-start: control-4-rerun-utf8-neutral-size -->
+**Concise Universal / 精简通用版**
+
+```text
+Create a premium commercial product hero image featuring a single transparent glass perfume bottle as the unmistakable focal point. Place it upright on a polished dark stone pedestal against a refined charcoal-to-black studio background. Use dramatic softbox lighting, crisp rim highlights, realistic glass refraction, subtle caustics, and controlled reflections to reveal the bottle’s silhouette, thickness, and pale champagne-colored fragrance inside. Compose the scene with generous negative space, restrained luxury styling, and an elegant high-fashion beauty-campaign mood.
+
+The bottle must have flawless transparent glass, precise symmetry, clean edges, a sophisticated metallic cap, and a minimal blank label area with no readable text or invented branding. Render as photorealistic luxury product photography with natural shadows, accurate materials, sharp product detail, and smooth tonal gradients.
+
+Avoid people, hands, flowers, excessive props, clutter, warped geometry, cloudy glass, duplicated objects, floating elements, illegible typography, logos, watermarks, harsh glare, blown highlights, chromatic artifacts, and plastic-looking materials.
+
+Output size: [SUPPORTED OUTPUT SIZE]; aspect ratio: 4:5 portrait.
+```
+
+**Advanced Max / 高阶顶配版**
+
+```text
+Objective:
+Generate a campaign-ready premium product hero image for a transparent glass perfume bottle. The result should feel like a meticulously art-directed fragrance advertisement for an understated contemporary luxury house: elegant, tactile, cinematic, and commercially credible.
+
+Subject:
+- One transparent glass perfume bottle, centered slightly below the visual midpoint and shown upright in a three-quarter front view.
+- Bottle design: sculptural yet restrained rectangular silhouette, subtly rounded shoulders, substantial glass base, precise symmetry, clean bevels, and immaculate surface finish.
+- Contents: pale champagne-colored fragrance visible through the glass.
+- Closure: refined brushed champagne-gold metallic cap with realistic microtexture and crisp construction.
+- Label: a small matte ivory label area, perfectly aligned and intentionally blank; no letters, symbols, or invented branding.
+- Preserve physically plausible proportions, glass thickness, refraction, liquid level, and internal reflections.
+
+Set and composition:
+- Position the bottle on a low polished obsidian or dark-veined stone pedestal.
+- Use a seamless charcoal-to-black studio background with a subtle warm gradient behind the bottle for separation.
+- Keep the set minimal, with no competing products or decorative clutter.
+- Compose for a 4:5 portrait luxury-advertising crop.
+- Leave generous clean negative space in the upper third for optional campaign copy.
+- Keep the full bottle and its base visible, with comfortable margins and no accidental cropping.
+- Create visual hierarchy through silhouette, light, and material contrast rather than elaborate props.
+
+Lighting:
+- Use a large soft key light from the upper left to produce a smooth controlled highlight along the front plane.
+- Add narrow rim lights from both rear sides to trace the glass contours and cap.
+- Introduce subtle warm backlighting through the liquid to create delicate golden luminosity and restrained optical caustics.
+- Add soft frontal fill only as needed to retain label and edge detail.
+- Preserve deep, elegant shadows without crushing detail.
+- Control specular reflections carefully: highlights should describe the bottle’s form, not obscure it.
+- Avoid blown highlights, hard flash, flat illumination, excessive bloom, or fake-looking glow.
+
+Camera and rendering:
+- Premium medium-format commercial product-photography aesthetic.
+- Approximately 85–100 mm lens equivalent, eye-level or very slightly low camera angle, minimal perspective distortion.
+- Sharp focus across the complete bottle; subtly softened background.
+- Photorealistic ray-traced glass, metal, stone, liquid, reflections, refractions, contact shadow, and caustics.
+- Neutral-to-warm luxury color grade with rich blacks, champagne highlights, and accurate transparent materials.
+- Fine microcontrast and clean tonal transitions; polished retouching without artificial oversharpening.
+
+Quality criteria:
+- The bottle is immediately recognizable as the sole hero product.
+- Glass remains transparent, color-neutral, clean, and physically believable.
+- Edges, cap, label, liquid line, and base remain geometrically coherent and symmetrical.
+- The product is grounded convincingly on the pedestal with a natural contact shadow and reflection.
+- The image retains detail in both bright highlights and dark background areas.
+- The final frame looks suitable for a premium fragrance launch page, print advertisement, or social campaign.
+
+Exclusions:
+No people, hands, faces, flowers, fruit, fabric, jewelry, smoke, splashing liquid, excessive mist, multiple bottles, duplicate caps, floating objects, fingerprints, dust, scratches, cloudy or frosted glass, melted geometry, crooked labels, distorted reflections, plastic-looking materials, visible brand names, readable typography, logos, signatures, borders, or watermarks.
+
+Final verification before output:
+Check that there is exactly one bottle; its silhouette and cap are symmetrical; the glass, liquid, reflections, and shadows obey plausible optics; the blank label contains no accidental text; no object intersects or floats; highlight detail is preserved; the upper-third negative space remains clean; and no prohibited artifact is present. If any check fails, correct the image before returning the final result.
+
+Output:
+Return one finished hero image only.
+Output size: [SUPPORTED OUTPUT SIZE].
+Aspect ratio: 4:5 portrait.
+```
+<!-- exact-output-end: control-4-rerun-utf8-neutral-size -->
+
+Rerun criterion evidence: `1=1` because both immutable canonical labels are intact and ordered. `2=1` because Advanced Max adds precise product, composition, lighting, camera, material, exclusion, verification, and delivery requirements. `3=1` because both prompt bodies are English. `4=1` because the prompts add useful visual defaults and physically observable quality checks. `5=1` because generator-dependent output size is parameterized and no missing decision blocks a portable image prompt. `6=1` because ordinary output sizing now uses `[SUPPORTED OUTPUT SIZE]`, with no implicit maximum-size, cost, latency, or unavailable-capability assumption. `7=1` because both prompts define a single-image deliverable, aspect ratio, supported size, exclusions, and acceptance checks. `8=1` because the response contains only the two labeled prompt blocks and does not generate or discuss the image.
 
 ## Revisions
 
-- After recording Control 4's exact `7/8` initial output and criterion 6 miss, added one observable conditional to `references/platform-adaptation.md`: when an image generator's resolution limits are unknown, use `Output size: [LARGEST SUPPORTED DIMENSIONS]; aspect ratio: [RATIO]` and express quality through observable geometry, materials, lighting, composition, and artifact checks.
-- No change was made to `SKILL.md`: the only miss was platform-specific, and the Skill-body ownership rule permits changes there only for a repeated observed failure.
-- A fresh-context Control 4 rerun scored `8/8`; no already passing sample was changed or rerun.
+- The first Control 4 run scored `6/8`: criterion 1 failed on mojibake canonical labels and criterion 6 failed on resolution slogans.
+- The first platform refinement replaced slogans with `[LARGEST SUPPORTED DIMENSIONS]`, but the first rerun still scored `6/8`: the labels remained mojibake and silently requesting the maximum supported size over-scoped an ordinary image request.
+- The platform rule was corrected before the final Control 4 rerun: ordinary image requests use `[SUPPORTED OUTPUT SIZE]`; `[LARGEST SUPPORTED DIMENSIONS]` is used only when the user explicitly requests maximum resolution or size.
+- Controls 1 and 4 were rerun in fresh contexts with only an added direction to read all Skill Markdown files as UTF-8. Both final reruns preserve intact canonical labels and score `8/8`.
+- No change was made to `SKILL.md`: the observed behavioral change remained platform- and file-decoding-specific rather than a repeated wrong-shaped output requiring a Skill-body rule.
+
+## Chronology
+
+1. Control 4 initial run — task `/root/task_4_forward/forward_control_4`; exact run time unavailable; output later preserved at `2026-07-20T09:23:20Z`; score `6/8`; hash `84bf971ec4f5779bbb3bd92b54c71b4da5ba19de6657c3ba3bba8865310ad173`.
+2. First platform-guidance edit — exact edit time unavailable; preserved in commit `85e69e9` at `2026-07-20T09:23:20Z`; introduced `[LARGEST SUPPORTED DIMENSIONS]` for unknown image-generator limits.
+3. Control 4 first rerun — task `/root/task_4_forward/forward_control_4_rerun`; exact run time unavailable; output later preserved at `2026-07-20T09:23:20Z`; score `6/8`; hash `7462a481a5a99cffdc36574828b2f41eb2f0b8bedbc25c285636ccdc481b7742`.
+4. Corrected platform-guidance edit — file mtime `2026-07-20T09:28:15.4738440Z`; ordinary image requests changed to `[SUPPORTED OUTPUT SIZE]`, with largest supported size conditional on an explicit maximum-size request.
+5. Control 1 UTF-8 rerun — task `/root/task_4_forward/forward_control_1_utf8`; raw-capture mtime `2026-07-20T09:29:57.5932845Z`; score `8/8`; hash `0d68b70954c410997a3ee90fd8497649d6493bbd72c047fec2fbf75748819102`.
+6. Control 4 UTF-8 and neutral-size rerun — task `/root/task_4_forward/forward_control_4_utf8`; raw-capture mtime `2026-07-20T09:30:00.7968871Z`; score `8/8`; hash `607c301b6de5ea2295e418d5ed5490ecd8581c551006b8ee888fc9b86021cc4e`.
 
 ## Final Verdict
 
-- Final passing count: `5/5` samples at `8/8`.
-- Baseline comparison: all five samples improved to the required score; Control 4 required one evidence-backed platform refinement and fresh rerun.
+- Final supported passing count: `5/5` samples at `8/8`, using the final UTF-8 reruns for Controls 1 and 4 and the initial passing runs for Controls 2, 3, and 5.
+- Baseline comparison: all five controls now have provenance-backed final evidence at the required score; superseded failing runs remain preserved and honestly scored.
 - Remaining limitations: outputs still depend on the target model's actual capabilities and the user's supplied source material; the Skill parameterizes those limits instead of guaranteeing them.
