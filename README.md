@@ -8,7 +8,7 @@ Prompt Master for Anything is a bilingual Agent Skill that turns a scenario, rou
 
 ## Output modes
 
-Every response contains these two canonical, ordered prompt blocks:
+Every completed prompt compilation—either immediately or after required clarification—contains these two canonical, ordered prompt blocks:
 
 1. **Concise Universal / 精简通用版** — the task, essential inputs, key constraints, and exact deliverable.
 2. **Advanced Max / 高阶顶配版** — objective and context, inputs and assumptions, a task-specific method, constraints and quality criteria, an output schema, and fallback behavior.

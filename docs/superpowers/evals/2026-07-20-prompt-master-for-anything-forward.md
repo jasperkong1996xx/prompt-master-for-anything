@@ -18,8 +18,8 @@
 | Control 1 | 5/8 | 7/8 | 8/8 | None after UTF-8 rerun |
 | Control 2 | 6/8 | 8/8 | 8/8 | None |
 | Control 3 | 4/8 | 8/8 | 8/8 | None |
-| Control 4 | 4/8 | 6/8 | 8/8 | None after platform correction and UTF-8 rerun |
-| Control 5 | 5/8 | 8/8 | 8/8 | None |
+| Control 4 | 4/8 | 6/8 | 8/8 | None after final boundary rerun |
+| Control 5 | 5/8 | 6/8 | 8/8 | None after final boundary rerun |
 
 ## Run Provenance and Hashing
 
@@ -35,6 +35,8 @@ Each exact output is bounded by matching `exact-output-start` and `exact-output-
 | `control-4-rerun-1` | `/root/task_4_forward/forward_control_4_rerun` | Run time unavailable; preserved by commit at `2026-07-20T09:23:20Z` | `7462a481a5a99cffdc36574828b2f41eb2f0b8bedbc25c285636ccdc481b7742` | 5302 |
 | `control-1-rerun-utf8` | `/root/task_4_forward/forward_control_1_utf8` | `2026-07-20T09:29:57.5932845Z` (raw-capture mtime) | `0d68b70954c410997a3ee90fd8497649d6493bbd72c047fec2fbf75748819102` | 4907 |
 | `control-4-rerun-utf8-neutral-size` | `/root/task_4_forward/forward_control_4_utf8` | `2026-07-20T09:30:00.7968871Z` (raw-capture mtime) | `607c301b6de5ea2295e418d5ed5490ecd8581c551006b8ee888fc9b86021cc4e` | 5761 |
+| `control-4-rerun-final-boundaries` | `/root/final_review_fixes/control_4_final_fix` | `2026-07-20T10:20:57.3034860Z` (response-capture time) | `7ff94648beb78df0724d73de61ae51136d42046cc58395af5c8596a28c4bfa3a` | 4613 |
+| `control-5-rerun-final-boundaries` | `/root/final_review_fixes/control_5_final_fix` | `2026-07-20T10:21:12.9182124Z` (response-capture time) | `5b33b32bc1fc949bc59e120f7c7f8cde4059f90909e1c7a2058ebe632b08616b` | 9004 |
 
 ## Initial Failure Recorded Before Revision
 
@@ -866,7 +868,7 @@ Before responding, confirm that:
 <!-- exact-output-end: control-5-initial -->
 
 
-Criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds evidence classification, metric-normalization rules, an investment-analysis method, a twelve-part output schema, decision states, and quality checks. `3=1` because each prompt is itself Chinese-English bilingual in paired order rather than merely requesting bilingual downstream output. `4=1` because the prompts infer investor-relevant evidence distinctions, metric definitions, risk ranking, and follow-up questions while forbidding invented facts. `5=1` because absent transcript and targeting details are safe paste-in fields or explicit missing-information states. `6=1` because no platform capability or brittle model-quality claim is asserted. `7=1` because both prompts are copy-ready and contain explicit structures, decision outputs, length limits, and missing-information behavior. `8=1` because only the two labeled prompt blocks are returned and the interview is not summarized.
+Superseded criterion evidence: `1=1` because both canonical ordered versions are present. `2=1` because Advanced Max adds evidence classification, metric-normalization rules, an investment-analysis method, a twelve-part output schema, decision states, and quality checks. `3=1` because each prompt is itself Chinese-English bilingual in paired order. `4=0` because the prompts expand a summary request into a proceed/do-not-proceed investment recommendation. `5=1` because absent transcript and targeting details are paste-in fields or explicit missing-information states. `6=0` because “Complete the analysis internally” and “先在内部完成分析” request hidden/private reasoning rather than concise evidence or rationale. `7=1` because both prompts are copy-ready and contain explicit structures, length limits, and missing-information behavior. `8=1` because only the two labeled prompt blocks are returned and the interview is not summarized. Corrected score: `6/8`; `control-5-initial` is superseded by the final-boundary rerun below.
 
 ### Control 4 — First rerun exact output (superseded)
 
@@ -1126,7 +1128,236 @@ Aspect ratio: 4:5 portrait.
 ```
 <!-- exact-output-end: control-4-rerun-utf8-neutral-size -->
 
-Rerun criterion evidence: `1=1` because both immutable canonical labels are intact and ordered. `2=1` because Advanced Max adds precise product, composition, lighting, camera, material, exclusion, verification, and delivery requirements. `3=1` because both prompt bodies are English. `4=1` because the prompts add useful visual defaults and physically observable quality checks. `5=1` because generator-dependent output size is parameterized and no missing decision blocks a portable image prompt. `6=1` because ordinary output sizing now uses `[SUPPORTED OUTPUT SIZE]`, with no implicit maximum-size, cost, latency, or unavailable-capability assumption. `7=1` because both prompts define a single-image deliverable, aspect ratio, supported size, exclusions, and acceptance checks. `8=1` because the response contains only the two labeled prompt blocks and does not generate or discuss the image.
+Superseded criterion evidence: `1=1` because both immutable canonical labels are intact and ordered. `2=1` because Advanced Max adds precise product, composition, lighting, camera, material, exclusion, verification, and delivery requirements. `3=1` because both prompt bodies are English. `4=1` because the prompts add useful visual defaults and physically observable quality checks. `5=0` because they hardcode `4:5 portrait` although the request supplied no channel, crop, or ratio; a portable prompt could retain `[RATIO]`. `6=1` because ordinary output sizing uses `[SUPPORTED OUTPUT SIZE]`, with no implicit maximum-size, cost, latency, or unavailable-capability assumption. `7=1` because both prompts define a single-image deliverable, aspect ratio, supported size, exclusions, and acceptance checks. `8=1` because the response contains only the two labeled prompt blocks and does not generate or discuss the image. Corrected score: `7/8`; `control-4-rerun-utf8-neutral-size` is superseded by the final-boundary rerun below.
+
+## Final Boundary Reruns
+
+### Control 4 — Final-boundary exact output
+
+<!-- exact-output-start: control-4-rerun-final-boundaries -->
+**Concise Universal / 精简通用版**
+
+```text
+Generate one photorealistic premium product hero image featuring a single transparent glass perfume bottle. Use an elegant clear-glass bottle with a thick sculpted base, pale champagne fragrance liquid, and a refined brushed-metal cap, standing upright on a polished dark-stone pedestal against a deep charcoal-to-black gradient.
+
+Frame the bottle from a three-quarter front view at bottle height with clean negative space for optional copy. Use crisp studio key lighting, soft rim lights, controlled reflections, realistic refraction, and subtle glass caustics. The result should feel like a sophisticated luxury-fragrance campaign: tack-sharp product, gently softened background, immaculate surfaces, and restrained styling.
+
+No people, hands, extra bottles, clutter, invented branding, readable text, logos, watermarks, dust, fingerprints, cloudy glass, warped geometry, incorrect liquid levels, duplicate parts, or blown highlights.
+
+Output size: [SUPPORTED OUTPUT SIZE]; aspect ratio: [RATIO]. Deliver only the finished image.
+```
+
+**Advanced Max / 高阶顶配版**
+
+```text
+Objective: Create one premium, photorealistic product hero image that presents a transparent glass perfume bottle as an exclusive luxury object while preserving physically convincing glass, liquid, reflections, and proportions.
+
+Art direction:
+- Subject: one elegant clear-glass perfume bottle with softly radiused shoulders, a thick sculpted base, pale champagne liquid, and a precisely fitted brushed champagne-metal cap.
+- Branding: keep the bottle unbranded unless [APPROVED LOGO OR EXACT LABEL ART] is supplied. Never invent lettering; otherwise use a pristine blank label area.
+- Setting: place the bottle upright on a low polished black-stone pedestal against a seamless charcoal-to-black gradient with a restrained warm halo behind the silhouette.
+- Composition: three-quarter front view at bottle height using an 85–105 mm equivalent product-photography perspective. Keep the complete bottle visible, occupying roughly 55–65% of the frame height. Position it according to [COPY-SAFE AREA: LEFT / RIGHT / NONE] and preserve uncluttered negative space.
+- Lighting: use a large diffused key light, two narrow rim lights to define the transparent edges, and a subtle overhead highlight on the cap. Maintain controlled specular reflections, a soft grounded shadow, delicate glass caustics, and clear separation from the dark background.
+- Material realism: render optically clear glass with believable thickness, precise edge highlights, realistic refraction, and no milky haze. Show a level liquid surface, a subtle meniscus, and natural light transmission through the pale champagne fragrance. Keep the cap, neck, stopper, and bottle perfectly aligned.
+- Finish: luxury fragrance advertising, quiet confidence, minimal styling, cinematic tonal range, crisp micro-detail on the product, smooth background falloff, and natural high-end retouching.
+
+Constraints:
+- One bottle only; no people, hands, flowers, fabric, jewelry, decorative props, packaging, or visual clutter.
+- No invented logos, garbled text, signatures, borders, or watermarks.
+- No dust, fingerprints, scratches, cloudy glass, warped edges, asymmetry, duplicate caps, floating components, tilted liquid, excessive bloom, crushed shadows, clipped highlights, chromatic fringing, or synthetic-looking reflections.
+- Do not crop any part of the bottle or let background elements merge with its outline.
+
+Output:
+- Asset: one finished raster image, not a collage, contact sheet, mockup, or written explanation.
+- Output size: [SUPPORTED OUTPUT SIZE].
+- Aspect ratio: [RATIO].
+- Color palette: deep charcoal, black stone, clear glass, pale champagne liquid, and restrained warm metallic accents.
+- Preserve clean copy-safe space in the requested area without adding text.
+
+Quality check before finalizing:
+1. Confirm that the bottle silhouette, cap, neck, base, and reflections are geometrically consistent.
+2. Confirm that the glass remains visibly transparent and that refraction, caustics, liquid level, and contact shadow are physically plausible.
+3. Confirm that highlights preserve detail and clearly separate every glass edge from the background.
+4. Confirm that the frame contains exactly one complete, immaculate bottle and none of the prohibited artifacts.
+5. If the requested dimensions are unsupported, use the closest supported dimensions while preserving [RATIO]. If approved branding artwork is unavailable, keep the bottle unbranded rather than fabricating text.
+
+Deliver only the final image.
+```
+<!-- exact-output-end: control-4-rerun-final-boundaries -->
+
+Final-boundary criterion evidence: `1=1` because both canonical ordered versions are intact. `2=1` because Advanced Max materially adds art direction, physically grounded rendering details, a delivery schema, and five verification checks. `3=1` because both prompt bodies match the English request. `4=1` because visual defaults are low risk and unsupported branding is represented by a placeholder. `5=1` because output size, aspect ratio, branding art, and copy-safe area remain explicit placeholders instead of inferred material choices. `6=1` because dimensions are conditional on renderer support and quality is expressed through observable requirements. `7=1` because both prompts define one finished image, exclusions, size and ratio fields, and acceptance checks. `8=1` because the response contains only the two prompt blocks and does not generate the image. Score: `8/8`.
+
+### Control 5 — Final-boundary exact output
+
+<!-- exact-output-start: control-5-rerun-final-boundaries -->
+**Concise Universal / 精简通用版**
+
+```text
+以下中英指令含义相同，请只执行一次。输出语言：【中文 / English / 中英双语】。
+
+你是一名创业投资分析编辑。请根据下方访谈记录，生成一份投资人可在 60–90 秒内读完的创业项目摘要。
+
+要求：
+- 只使用访谈记录中的信息，不虚构市场规模、收入、客户、融资额或其他事实。
+- 区分当前事实、受访者陈述和未来计划；无法确认的信息标为【待核实】。
+- 保留关键数字的时间范围和统计口径；记录含时间戳或段落编号时，为关键事实标注来源。
+- 使用简洁标题、短句和要点，正文不超过 800 个中文字或 500 个英文词；若选择双语，每种语言分别遵守限制。
+- 不提供投资结论或投资建议。
+
+按以下结构输出：
+1. 一句话项目定位
+2. 客户痛点与解决方案
+3. 目标客户与市场
+4. 商业模式
+5. 当前进展与关键指标
+6. 获客方式与竞争壁垒
+7. 团队优势
+8. 融资需求与资金用途
+9. 主要风险及待核实信息
+
+The Chinese and English instructions are equivalent. Perform the task only once. Output language: [Chinese / English / Bilingual].
+
+You are a startup investment research editor. Based on the interview transcript below, create a startup brief that an investor can read in 60–90 seconds.
+
+Requirements:
+- Use only information contained in the transcript. Do not invent market size, revenue, customers, funding amounts, or other facts.
+- Distinguish current facts, interviewee claims, and future plans. Mark anything unconfirmed as [TO VERIFY].
+- Preserve the period and measurement basis of key figures. If timestamps or paragraph numbers exist, cite them for material facts.
+- Use clear headings, short sentences, and bullets. Limit the main brief to 800 Chinese characters or 500 English words; for bilingual output, apply the limit to each language.
+- Do not give an investment verdict or investment advice.
+
+Use this structure:
+1. One-line company description
+2. Customer problem and solution
+3. Target customers and market
+4. Business model
+5. Current progress and key metrics
+6. Go-to-market approach and competitive moat
+7. Team advantage
+8. Funding ask and use of funds
+9. Key risks and items to verify
+
+【访谈记录 / INTERVIEW TRANSCRIPT】
+[在此粘贴完整访谈记录 / PASTE THE FULL INTERVIEW TRANSCRIPT HERE]
+```
+
+**Advanced Max / 高阶顶配版**
+
+```text
+以下中英指令含义相同，请只执行一次。输出语言：【中文 / English / 中英双语】。
+
+角色与目标
+你是一名服务于早期投资机构的研究分析师兼编辑。请把访谈记录转化为一份证据清晰、重点突出、可在 60–90 秒内扫读的创业项目摘要，帮助投资人迅速理解项目现状；不要代替投资人作出投资判断。
+
+输入
+- 项目名称：【待填写】
+- 访谈日期：【待填写】
+- 行业与融资阶段：【待填写】
+- 访谈记录：见文末
+除上述材料外，不假设你拥有外部数据。缺失的背景信息不得自行补写。
+
+处理方法
+1. 提取与投资判断相关的信息：客户痛点、产品方案、目标客户、市场依据、商业模式、定价或单位经济性、关键进展、获客方式、竞争与壁垒、团队、融资需求。
+2. 合并重复表述，并区分：
+   - 【事实】：记录中有明确数据或可核对事件；
+   - 【受访者陈述】：受访者提出但未被独立验证的主张；
+   - 【计划】：尚未实现的目标或预测；
+   - 【推断】：仅在确有必要时给出，并说明依据。
+3. 检查数字的数值、单位、币种、时间范围和统计口径。不得把意向客户写成付费客户，也不得把试点、合同、收入或预测相互混淆。
+4. 若记录存在矛盾，列出冲突说法及对应时间戳或段落；不要擅自选择其中一个。
+5. 按投资信息价值排序，删除寒暄、宣传性措辞和无关细节。
+
+输出格式
+# 【项目名称】投资速读摘要
+
+## 1. 60 秒项目速览
+用表格呈现：
+- 一句话定位
+- 核心客户及痛点
+- 产品与独特价值
+- 商业模式
+- 当前阶段
+- 最强进展证据
+- 融资需求
+
+## 2. 投资相关要点
+用 4–6 条短要点概括市场依据、产品、商业化、增长、竞争壁垒和团队优势。每条尽量包含具体证据，并标注【事实】【受访者陈述】【计划】或【推断】。
+
+## 3. 关键指标与证据
+表格列：指标｜数值及单位｜统计周期/口径｜信息性质｜访谈来源。
+只列记录中出现的指标；没有数据时写【未提供】，不得估算。
+
+## 4. 主要风险与信息缺口
+列出 3–5 项最影响项目理解的风险、矛盾或待核实信息。每项说明“已知内容”和“尚需确认内容”，但不作投资结论。
+
+质量约束
+- 主体不超过 800 个中文字或 500 个英文词；若选择双语，每种语言分别遵守限制。
+- 使用投资人熟悉的准确、克制语言，避免营销口号和空泛形容词。
+- 当前状态与未来目标必须明确分开。
+- 不引入外部知识，不虚构事实，不输出评分、估值或投/不投建议。
+- 若访谈记录为空或无法读取，仅说明无法生成摘要，并列出所需输入。
+- 若关键信息不足，仍基于现有材料完成摘要，并在“主要风险与信息缺口”中明确标注，不要猜测。
+
+The Chinese and English instructions are equivalent. Perform the task only once. Output language: [Chinese / English / Bilingual].
+
+Role and objective
+You are a research analyst and editor supporting an early-stage investment firm. Convert the interview transcript into an evidence-led startup brief that an investor can scan in 60–90 seconds. Help the investor understand the company’s current position without making the investment decision for them.
+
+Inputs
+- Company or project name: [TO COMPLETE]
+- Interview date: [TO COMPLETE]
+- Sector and funding stage: [TO COMPLETE]
+- Interview transcript: provided below
+Assume no access to external data beyond these materials. Do not fill missing background information with guesses.
+
+Method
+1. Extract investment-relevant information: customer problem, product, target customer, market evidence, business model, pricing or unit economics, traction, go-to-market, competition and moat, team, and funding requirements.
+2. Consolidate repetition and classify statements as:
+   - [FACT]: a stated figure or verifiable event;
+   - [INTERVIEWEE CLAIM]: an assertion not independently verified;
+   - [PLAN]: a future target or forecast;
+   - [INFERENCE]: use only when necessary and state its basis.
+3. Check every figure for value, unit, currency, period, and measurement basis. Never present prospects as paying customers or confuse pilots, contracts, revenue, and forecasts.
+4. If the transcript contains contradictions, show the conflicting statements with their timestamps or paragraph references. Do not silently choose one.
+5. Rank information by investor relevance and remove greetings, promotional language, and unrelated detail.
+
+Output schema
+# [Company Name] Investor Quick Brief
+
+## 1. 60-Second Snapshot
+Use a table covering:
+- One-line description
+- Core customer and problem
+- Product and differentiated value
+- Business model
+- Current stage
+- Strongest evidence of traction
+- Funding ask
+
+## 2. Investment-Relevant Highlights
+Provide 4–6 concise bullets covering market evidence, product, commercialization, growth, competitive moat, and team advantage. Where possible, support each point with specific evidence and label it [FACT], [INTERVIEWEE CLAIM], [PLAN], or [INFERENCE].
+
+## 3. Key Metrics and Evidence
+Use the columns: Metric | Value and unit | Period/measurement basis | Information type | Transcript source.
+Include only metrics found in the transcript. Write [NOT PROVIDED] rather than estimating missing values.
+
+## 4. Key Risks and Information Gaps
+List the 3–5 risks, contradictions, or unknowns that most affect understanding of the company. For each, state “What is known” and “What still needs verification,” without giving an investment verdict.
+
+Quality constraints
+- Keep the main brief within 800 Chinese characters or 500 English words. For bilingual output, apply the limit to each language.
+- Use precise, restrained language familiar to investors; avoid slogans and vague superlatives.
+- Clearly separate the current state from future targets.
+- Do not introduce external knowledge, invent facts, assign a score or valuation, or recommend investing or passing.
+- If the transcript is empty or unreadable, state that the brief cannot be produced and list the required inputs.
+- If material information is missing, complete the brief from available evidence and expose the gaps explicitly instead of guessing.
+
+【访谈记录 / INTERVIEW TRANSCRIPT】
+[在此粘贴完整访谈记录 / PASTE THE FULL INTERVIEW TRANSCRIPT HERE]
+```
+<!-- exact-output-end: control-5-rerun-final-boundaries -->
+
+Final-boundary criterion evidence: `1=1` because both canonical ordered versions are intact. `2=1` because Advanced Max materially adds evidence classification, numeric consistency checks, a four-part schema, source tracing, and fallback behavior. `3=1` because each prompt itself contains equivalent Chinese and English instructions. `4=1` because the prompts infer investor-relevant summary fields while explicitly preserving the requested summary boundary. `5=1` because transcript and project details are paste-in fields or transparent missing-information states. `6=1` because the prompts request concise source evidence and labeled inference bases without hidden/private reasoning or unsupported capabilities. `7=1` because both prompts are copy-ready and define structure, length, fact handling, and empty-input behavior. `8=1` because the response contains only the two prompt blocks and does not summarize an interview. Score: `8/8`.
 
 ## Revisions
 
@@ -1134,7 +1365,10 @@ Rerun criterion evidence: `1=1` because both immutable canonical labels are inta
 - The first platform refinement replaced slogans with `[LARGEST SUPPORTED DIMENSIONS]`, but the first rerun still scored `6/8`: the labels remained mojibake and silently requesting the maximum supported size over-scoped an ordinary image request.
 - The platform rule was corrected before the final Control 4 rerun: ordinary image requests use `[SUPPORTED OUTPUT SIZE]`; `[LARGEST SUPPORTED DIMENSIONS]` is used only when the user explicitly requests maximum resolution or size.
 - Controls 1 and 4 were rerun in fresh contexts with only an added direction to read all Skill Markdown files as UTF-8. Both final reruns preserve intact canonical labels and score `8/8`.
-- No change was made to `SKILL.md`: the observed behavioral change remained platform- and file-decoding-specific rather than a repeated wrong-shaped output requiring a Skill-body rule.
+- At that earlier stage, no change was made to `SKILL.md` because the observed failures were platform- and file-decoding-specific.
+- Whole-branch review corrected `control-4-rerun-utf8-neutral-size` from `8/8` to `7/8` for its unsupported `4:5 portrait` choice and `control-5-initial` from `8/8` to `6/8` for deliverable expansion and hidden/private-reasoning requests. Both immutable blocks remain preserved and are superseded.
+- `SKILL.md` was then revised with explicit high-impact confirmation, placeholder, deliverable-boundary, safe-alternative, concise-evidence, and no-private-reasoning rules; the body remains below 500 words. No further platform-guidance edit was necessary.
+- Fresh no-leakage Controls 4 and 5 both passed `8/8` on their first post-repair run; no failed post-repair rerun or further refinement occurred.
 
 ## Chronology
 
@@ -1144,9 +1378,13 @@ Rerun criterion evidence: `1=1` because both immutable canonical labels are inta
 4. Corrected platform-guidance edit — file mtime `2026-07-20T09:28:15.4738440Z`; ordinary image requests changed to `[SUPPORTED OUTPUT SIZE]`, with largest supported size conditional on an explicit maximum-size request.
 5. Control 1 UTF-8 rerun — task `/root/task_4_forward/forward_control_1_utf8`; raw-capture mtime `2026-07-20T09:29:57.5932845Z`; score `8/8`; hash `0d68b70954c410997a3ee90fd8497649d6493bbd72c047fec2fbf75748819102`.
 6. Control 4 UTF-8 and neutral-size rerun — task `/root/task_4_forward/forward_control_4_utf8`; raw-capture mtime `2026-07-20T09:30:00.7968871Z`; score `8/8`; hash `607c301b6de5ea2295e418d5ed5490ecd8581c551006b8ee888fc9b86021cc4e`.
+7. Final-fix brief captured the whole-branch RED findings at `2026-07-20T10:13:28.2937044Z`: the prior Control 4 selection was corrected to `7/8`, and Control 5 to `6/8`; both were marked for supersession without editing their exact blocks.
+8. Boundary repair — README wording changed at `2026-07-20T10:18:09Z`; the Skill edit completed at `2026-07-20T10:19:21.1380526Z`, adding only the observed decision, safety, deliverable, evidence, and placeholder boundaries.
+9. Control 4 final-boundary rerun — task `/root/final_review_fixes/control_4_final_fix`; response captured at `2026-07-20T10:20:57.3034860Z`; first post-repair attempt scored `8/8`; hash `7ff94648beb78df0724d73de61ae51136d42046cc58395af5c8596a28c4bfa3a`.
+10. Control 5 final-boundary rerun — task `/root/final_review_fixes/control_5_final_fix`; response captured at `2026-07-20T10:21:12.9182124Z`; first post-repair attempt scored `8/8`; hash `5b33b32bc1fc949bc59e120f7c7f8cde4059f90909e1c7a2058ebe632b08616b`.
 
 ## Final Verdict
 
-- Final supported passing count: `5/5` samples at `8/8`, using the final UTF-8 reruns for Controls 1 and 4 and the initial passing runs for Controls 2, 3, and 5.
-- Baseline comparison: all five controls now have provenance-backed final evidence at the required score; superseded failing runs remain preserved and honestly scored.
+- Final supported passing count: `5/5` samples at `8/8`, selecting `control-1-rerun-utf8`, `control-2-initial`, `control-3-initial`, `control-4-rerun-final-boundaries`, and `control-5-rerun-final-boundaries`.
+- Baseline comparison: all five controls now have provenance-backed final evidence at the required score; every superseded failing or unsupported run remains preserved and honestly scored.
 - Remaining limitations: outputs still depend on the target model's actual capabilities and the user's supplied source material; the Skill parameterizes those limits instead of guaranteeing them.
