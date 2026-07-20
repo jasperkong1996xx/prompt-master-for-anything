@@ -1,4 +1,0 @@
-interface:
-  display_name: "Prompt Master for Anything"
-  short_description: "Turn any scenario into two robust AI prompts"
-  default_prompt: "Use $prompt-master-for-anything to turn my scenario into concise and advanced prompts."

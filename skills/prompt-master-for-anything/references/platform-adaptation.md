@@ -1,6 +1,6 @@
 # Platform Adaptation
 
-Apply a platform note only when the platform is named or clearly implied. Condition every adaptation on capabilities supplied by the user or available in the current context. When capabilities are unknown, keep the prompt portable and describe the needed input or action without naming a tool.
+Treat these as conditional structure patterns, not compatibility claims. A platform name alone is not evidence that a feature, tool, model, input mode, limit, or integration is available. Apply a pattern only when the platform is named or clearly implied, and condition every capability on information supplied by the user or observed in the current context. When capabilities are unknown, keep the prompt portable and describe the needed input or action without naming a tool.
 
 ## Provider-neutral or default
 
@@ -12,14 +12,14 @@ Apply a platform note only when the platform is named or clearly implied. Condit
 
 ## ChatGPT and OpenAI API
 
-- When role-separated messages are supported, place stable behavior and constraints in the system or developer message and the specific task and data in the user message.
+- When the user's interface supports role-separated messages, place stable behavior and constraints in the system or developer message and the specific task and data in the user message.
 - When only one input is available, combine those elements into one prompt.
 - Mention browsing, file analysis, code execution, image input, structured output, or function calling only when that capability is supplied or observed. Describe schemas rather than inventing function names.
 
 ## Claude
 
 - Separate instructions from long source material with clear headings or delimiters.
-- Refer to artifacts, tools, files, projects, or web access only when supplied or observed.
+- Refer to artifacts, tools, files, projects, extended thinking, or web access only when supplied or observed.
 - Define the desired artifact or response format directly; do not assume a special interface exists.
 
 ## Gemini

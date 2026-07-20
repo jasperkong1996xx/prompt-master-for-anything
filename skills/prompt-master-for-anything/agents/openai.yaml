@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Master for Anything"
+  short_description: "Bilingual compiler for two capability-safe prompts"
+  default_prompt: "Use $prompt-master-for-anything to compile my rough request into capability-safe Concise Universal and Advanced Max prompts in my language."
