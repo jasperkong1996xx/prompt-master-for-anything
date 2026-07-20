@@ -1,0 +1,52 @@
+name: Platform correction / 平台纠正
+description: Correct an inaccurate or outdated platform capability claim. / 纠正错误或过时的平台能力说明。
+title: "[Platform]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version / 平台与版本
+      placeholder: Product, runtime, model, version
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current guidance / 当前说明
+      description: Quote the relevant repository text and identify its file. / 引用相关仓库内容并注明文件。
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction / 建议修正
+      description: State the smallest factual correction. / 说明最小且准确的修正内容。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: First-party source / 官方来源
+      description: Link official documentation or release notes rather than a search result or secondary article. / 请提供官方文档或 Release Notes。
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: verified
+    attributes:
+      label: Verification date / 验证日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence status / 证据状态
+      options:
+        - Verified hands-on and documented / 已实际验证且有官方文档
+        - Documented but not tested / 有官方文档但未实测
+        - Community observation only / 仅社区观察
+    validations:
+      required: true
+

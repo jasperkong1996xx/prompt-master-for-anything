@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Prompt Master for Anything</title>
+  <desc id="desc">One rough idea becomes Concise Universal and Advanced Max prompts in English or Chinese.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.55" stop-color="#111733"/>
+      <stop offset="1" stop-color="#241540"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#36e4c0"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#grid)"/>
+  <circle cx="1100" cy="80" r="190" fill="#8957ff" fill-opacity="0.16" filter="url(#glow)"/>
+  <circle cx="180" cy="580" r="190" fill="#1dd7ae" fill-opacity="0.13" filter="url(#glow)"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="72" y="58" width="58" height="58" rx="16" fill="url(#accent)"/>
+    <text x="101" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#07111f">PM</text>
+    <text x="149" y="94" font-size="25" font-weight="700" fill="#f7f8ff">PROMPT MASTER FOR ANYTHING</text>
+
+    <text x="72" y="190" font-size="56" font-weight="760" fill="#ffffff">One rough idea.</text>
+    <text x="72" y="258" font-size="56" font-weight="760" fill="url(#accent)">Two production-ready prompts.</text>
+    <text x="74" y="306" font-size="24" fill="#bfc7dc">A bilingual prompt compiler — not a prompt library.</text>
+
+    <g transform="translate(72 365)">
+      <rect width="342" height="142" rx="22" fill="#ffffff" fill-opacity="0.075" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="24" y="36" font-size="14" font-weight="700" letter-spacing="2" fill="#96a1bb">ROUGH BRIEF</text>
+      <text x="24" y="78" font-size="20" fill="#ffffff">“Help me launch a</text>
+      <text x="24" y="108" font-size="20" fill="#ffffff">new coffee shop…”</text>
+    </g>
+
+    <path d="M448 436H505" stroke="url(#accent)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M493 420L510 436L493 452" fill="none" stroke="#a78bfa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g transform="translate(546 349)">
+      <rect width="300" height="174" rx="22" fill="#112f35" stroke="#36e4c0" stroke-opacity="0.62"/>
+      <circle cx="30" cy="34" r="8" fill="#36e4c0"/>
+      <text x="50" y="40" font-size="15" font-weight="800" letter-spacing="1.5" fill="#6ef2d5">CONCISE UNIVERSAL</text>
+      <rect x="25" y="69" width="210" height="9" rx="4" fill="#d9fff7" fill-opacity="0.82"/>
+      <rect x="25" y="94" width="246" height="9" rx="4" fill="#d9fff7" fill-opacity="0.48"/>
+      <rect x="25" y="119" width="182" height="9" rx="4" fill="#d9fff7" fill-opacity="0.32"/>
+      <text x="25" y="154" font-size="15" fill="#b8c9c8">Fast · portable · copy-ready</text>
+    </g>
+
+    <g transform="translate(872 349)">
+      <rect width="336" height="174" rx="22" fill="#281f45" stroke="#a78bfa" stroke-opacity="0.72"/>
+      <circle cx="30" cy="34" r="8" fill="#a78bfa"/>
+      <text x="50" y="40" font-size="15" font-weight="800" letter-spacing="1.5" fill="#c7b7ff">ADVANCED MAX</text>
+      <rect x="25" y="69" width="250" height="9" rx="4" fill="#eee9ff" fill-opacity="0.82"/>
+      <rect x="25" y="94" width="282" height="9" rx="4" fill="#eee9ff" fill-opacity="0.48"/>
+      <rect x="25" y="119" width="214" height="9" rx="4" fill="#eee9ff" fill-opacity="0.32"/>
+      <text x="25" y="154" font-size="15" fill="#c8c0da">Structured · rigorous · verifiable</text>
+    </g>
+
+    <rect x="72" y="568" width="1136" height="1" fill="#ffffff" fill-opacity="0.14"/>
+    <text x="72" y="605" font-size="18" font-weight="600" fill="#dbe2f5">English + 中文</text>
+    <text x="1208" y="605" text-anchor="end" font-size="18" fill="#aeb8d0">Capability-safe across AI platforms</text>
+  </g>
+</svg>

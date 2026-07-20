@@ -1,0 +1,38 @@
+name: Feature request / 功能建议
+description: Propose a focused improvement to the Skill, packaging, tests, or docs. / 提议聚焦的 Skill、分发、测试或文档改进。
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 问题
+      description: What user need is currently unmet? / 当前未满足什么用户需求？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome / 期望结果
+      description: Describe observable behavior, not only an implementation. / 描述可观察的行为，而不只是实现方案。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach / 建议方案
+      description: Optional; include compatibility and migration impact when relevant. / 可选；如适用请说明兼容性和迁移影响。
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / 已考虑的替代方案
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Scope checks / 范围确认
+      options:
+        - label: I searched existing issues and roadmap items. / 我已搜索现有 Issue 和路线图。
+          required: true
+        - label: This request does not depend on an invented or undocumented platform capability. / 此建议不依赖虚构或无官方说明的平台能力。
+          required: true
+

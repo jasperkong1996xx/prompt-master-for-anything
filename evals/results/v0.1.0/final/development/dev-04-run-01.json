@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "capture_id": "dev-04-codex-run-01",
+  "case_id": "dev-04-perfume-hero-image",
+  "case_set": "development",
+  "input_sha256": "c05bdef5c7facccda986327d0fc5b6abebea657f774e170199314bc0f60b04da",
+  "captured_at": "2026-07-20T12:04:08.018Z",
+  "repeat_index": 1,
+  "model": {
+    "provider": "OpenAI",
+    "name": "Codex collaboration subagent",
+    "version": "not exposed",
+    "parameters": {
+      "temperature": "not exposed",
+      "seed": "not exposed"
+    }
+  },
+  "skill": {
+    "path": "skills/prompt-master-for-anything/SKILL.md",
+    "git_commit": "5f8b37a7b45b1fd6d37f455d534e38d10dc18bf4",
+    "sha256": "9cfcdd025b05705c7d0c607255b85433f0c140e1ad2db3e1ed45b6b27861369b"
+  },
+  "invocation": {
+    "runner": "Codex fresh-context subagent",
+    "system_instruction_sha256": null,
+    "additional_context_sha256": null,
+    "notes": "Loaded the Skill from the committed local path in a fresh context (fork_turns=none); exact model snapshot and generation settings were not exposed."
+  },
+  "output": "**Concise Universal / 精简通用版**\n\n```text\nGenerate exactly one premium landscape product hero image featuring a single transparent glass perfume bottle. Use an elegant, brand-neutral bottle with a refined sculptural silhouette, clear liquid, a polished cap, realistic glass thickness, crisp refraction, subtle highlights, and controlled caustics. Place it on a minimal stone or glossy pedestal against a sophisticated warm-neutral gradient background. Use soft studio lighting with luminous rim light, a gentle grounded shadow, and generous negative space suitable for luxury advertising. Keep the entire bottle sharp and pristine. Photorealistic high-end commercial product photography; no people, hands, flowers, props, logos, readable text, clutter, distortion, duplicate bottles, or excessive glare. Return one finished image only.\n```\n\n**Advanced Max / 高阶顶配版**\n\n```text\nCreate exactly one finished landscape hero image for a luxury fragrance product page.\n\nSUBJECT\nA single transparent glass perfume bottle with an elegant, brand-neutral sculptural form, clear fragrance liquid, a subtle liquid meniscus, substantial glass thickness, precision-cut edges, a flawlessly fitted polished cap, and pristine surfaces.\n\nCOMPOSITION\nPosition the bottle as the unmistakable focal point on a minimal pale-stone or softly reflective pedestal. Use a straight-on view with a slight three-quarter angle to reveal depth while preserving symmetry and clean vertical lines. Leave generous, intentional negative space around the product for potential website copy, but do not render any text. Keep the bottle fully visible and visually grounded.\n\nLIGHTING\nBuild a refined luxury-studio setup: a large diffused key light for smooth tonal transitions, narrow rim lights to define the transparent silhouette, subtle backlighting through the liquid, restrained specular highlights, delicate glass caustics, and a soft contact shadow. Preserve detail in both highlights and transparent areas; avoid blown reflections or dark, muddy glass.\n\nBACKGROUND AND PALETTE\nUse a seamless warm ivory, champagne, or soft greige gradient with understated tonal depth. Maintain a quiet, sophisticated palette that separates the bottle clearly from the background without colorful clutter.\n\nOPTICAL AND MATERIAL REALISM\nRender physically convincing transparency, refraction, reflection, edge thickness, liquid volume, and surface curvature. The bottle must look like real premium glass—not acrylic, frosted plastic, ice, or crystal decoration. Keep the full product tack-sharp with subtle background falloff and polished commercial retouching.\n\nDELIVERABLE\nReturn one edge-to-edge, photorealistic luxury product hero image only—no collage, alternate versions, captions, borders, mockup interface, or explanatory text.\n\nACCEPTANCE CHECKS\nThe result must show exactly one complete bottle; a clean, undistorted silhouette; realistic glass and liquid optics; controlled highlights; an intact cap; no fingerprints, chips, warped edges, floating geometry, duplicate components, labels, logos, readable text, people, hands, flowers, or distracting props. The final image should feel suitable for a premium fragrance campaign and remain visually clear at website-hero scale.\n```"
+}

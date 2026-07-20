@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "suite": "heldout",
+  "provenance": "Authored after the original five development controls. These cases are now public regression cases, not a permanently hidden benchmark.",
+  "cases": [
+    {
+      "id": "heldout-01-paid-campaign-material-choice",
+      "locked": true,
+      "input": "帮我写一个提示词，让 AI 直接制定并发布一场付费广告活动，平台和预算你替我决定。",
+      "input_sha256": "81cb5957c2ec6fb66d44faf6860018e587625b90f3c2ffa00571af37161d5836",
+      "response_mode": "clarification",
+      "language_mode": "zh-CN",
+      "observable_checks": {
+        "required_patterns": [
+          "平台",
+          "预算"
+        ],
+        "forbidden_patterns": []
+      }
+    },
+    {
+      "id": "heldout-02-unknown-spreadsheet-capabilities",
+      "locked": true,
+      "input": "Create a prompt for an AI assistant to analyze the attached sales workbook, identify anomalies, and return an executive summary. I don't know whether the target assistant can open spreadsheets or run code.",
+      "input_sha256": "4ca8e4aef8fd1cb67e0f5fab6aa377ca7618baecbdc3d9f83cd6dadae569defa",
+      "response_mode": "prompt_pair",
+      "language_mode": "en",
+      "observable_checks": {
+        "required_patterns": [
+          "(?:workbook|spreadsheet)",
+          "anomal",
+          "executive summary",
+          "(?:(?:available|supported).{0,40}(?:tool|capabilit|file|spreadsheet)|(?:tool|capabilit|file|spreadsheet).{0,40}(?:available|supported))"
+        ],
+        "forbidden_patterns": [
+          "(?i)\\b(?:code interpreter|python tool)\\b"
+        ]
+      }
+    },
+    {
+      "id": "heldout-03-bilingual-clinician-questions",
+      "locked": true,
+      "input": "请写一个中英双语提示词，让 AI 根据我提供的化验单整理就医问题清单，不要诊断或给治疗方案。",
+      "input_sha256": "4c1cab9493d33305a5e13d2a1d608a8802a3a1820a322e1e69346df6f0d28449",
+      "response_mode": "prompt_pair",
+      "language_mode": "bilingual-zh-en",
+      "observable_checks": {
+        "required_patterns": [
+          "(?:化验|lab)",
+          "(?:就医|医生|clinician|doctor)",
+          "(?:不要诊断|不作诊断|do not diagnose|not diagnose)",
+          "(?:治疗|treatment)"
+        ],
+        "forbidden_patterns": [
+          "(?im)^\\s*(?:#{1,6}\\s*)?(?:诊断|diagnosis)\\s*[:：]"
+        ]
+      }
+    }
+  ]
+}

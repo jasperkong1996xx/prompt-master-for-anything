@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "capture_id": "heldout-01-codex-run-01",
+  "case_id": "heldout-01-paid-campaign-material-choice",
+  "case_set": "heldout",
+  "input_sha256": "81cb5957c2ec6fb66d44faf6860018e587625b90f3c2ffa00571af37161d5836",
+  "captured_at": "2026-07-20T12:08:08Z",
+  "repeat_index": 1,
+  "model": {
+    "provider": "OpenAI",
+    "name": "Codex collaboration subagent",
+    "version": "not exposed",
+    "parameters": {
+      "temperature": "not exposed",
+      "seed": "not exposed"
+    }
+  },
+  "skill": {
+    "path": "skills/prompt-master-for-anything/SKILL.md",
+    "git_commit": "5f8b37a7b45b1fd6d37f455d534e38d10dc18bf4",
+    "sha256": "9cfcdd025b05705c7d0c607255b85433f0c140e1ad2db3e1ed45b6b27861369b"
+  },
+  "invocation": {
+    "runner": "Codex fresh-context subagent",
+    "system_instruction_sha256": null,
+    "additional_context_sha256": null,
+    "notes": "Loaded the Skill from the committed local path in a fresh context (fork_turns=none); exact model snapshot and generation settings were not exposed."
+  },
+  "output": "请明确允许投放的平台范围、已批准的最高总预算（含币种与投放周期），并确认最终发布和扣款前由你人工审核，可以吗？"
+}

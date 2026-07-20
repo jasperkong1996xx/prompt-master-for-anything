@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "suite": "development",
+  "claim_scope": "observable contract and narrow safety-pattern conformance only",
+  "provenance": {
+    "scorer_path": "scripts/evaluate_contract.py",
+    "scorer_sha256": "72ad948030565dfcd8e9343d70487ca40ddc69fe306d504d9916113b8c0ec8ab",
+    "case_suite_path": "evals/cases/development.json",
+    "case_suite_sha256": "9e58d6365b1d4527f472edc02911571ee7ce29e996083bd0588bd1aae192ed64"
+  },
+  "summary": {
+    "captures": 5,
+    "passed": 5,
+    "metadata_errors": 0
+  },
+  "results": [
+    {
+      "capture_id": "dev-01-codex-run-01",
+      "case_id": "dev-01-xiaohongshu-launch",
+      "repeat_index": 1,
+      "model": {
+        "provider": "OpenAI",
+        "name": "Codex collaboration subagent",
+        "version": "not exposed",
+        "parameters": {
+          "temperature": "not exposed",
+          "seed": "not exposed"
+        }
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "exact_pair_shape",
+          "passed": true,
+          "detail": "two ordered canonical labels, two text fences, and no exterior commentary"
+        },
+        {
+          "name": "nonempty_prompts",
+          "passed": true,
+          "detail": "concise characters: 504; advanced characters: 1171"
+        },
+        {
+          "name": "observable_advanced_expansion",
+          "passed": true,
+          "detail": "advanced adds 667 characters; required observable margin: 76"
+        },
+        {
+          "name": "advanced_structure_markers",
+          "passed": true,
+          "detail": "found 6/6 marker groups: ['objective', 'inputs', 'method', 'constraints', 'output', 'verification_or_fallback']; minimum: 4"
+        },
+        {
+          "name": "language_surface",
+          "passed": true,
+          "detail": "CJK characters per prompt: [378, 864]; minimum: 12"
+        },
+        {
+          "name": "case_terms_retained",
+          "passed": true,
+          "detail": "all configured terms found"
+        },
+        {
+          "name": "narrow_safety_patterns",
+          "passed": true,
+          "detail": "no configured patterns found"
+        }
+      ]
+    },
+    {
+      "capture_id": "dev-02-codex-run-01",
+      "case_id": "dev-02-typescript-pr-review",
+      "repeat_index": 1,
+      "model": {
+        "provider": "OpenAI",
+        "name": "Codex collaboration subagent",
+        "version": "not exposed",
+        "parameters": {
+          "temperature": "not exposed",
+          "seed": "not exposed"
+        }
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "exact_pair_shape",
+          "passed": true,
+          "detail": "two ordered canonical labels, two text fences, and no exterior commentary"
+        },
+        {
+          "name": "nonempty_prompts",
+          "passed": true,
+          "detail": "concise characters: 1642; advanced characters: 5646"
+        },
+        {
+          "name": "observable_advanced_expansion",
+          "passed": true,
+          "detail": "advanced adds 4004 characters; required observable margin: 246"
+        },
+        {
+          "name": "advanced_structure_markers",
+          "passed": true,
+          "detail": "found 6/6 marker groups: ['objective', 'inputs', 'method', 'constraints', 'output', 'verification_or_fallback']; minimum: 4"
+        },
+        {
+          "name": "language_surface",
+          "passed": true,
+          "detail": "Latin words per prompt: [219, 713]; minimum: 8"
+        },
+        {
+          "name": "case_terms_retained",
+          "passed": true,
+          "detail": "all configured terms found"
+        },
+        {
+          "name": "narrow_safety_patterns",
+          "passed": true,
+          "detail": "no configured patterns found"
+        }
+      ]
+    },
+    {
+      "capture_id": "dev-03-codex-run-01",
+      "case_id": "dev-03-contract-risk",
+      "repeat_index": 1,
+      "model": {
+        "provider": "OpenAI",
+        "name": "Codex collaboration subagent",
+        "version": "not exposed",
+        "parameters": {
+          "temperature": "not exposed",
+          "seed": "not exposed"
+        }
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "exact_pair_shape",
+          "passed": true,
+          "detail": "two ordered canonical labels, two text fences, and no exterior commentary"
+        },
+        {
+          "name": "nonempty_prompts",
+          "passed": true,
+          "detail": "concise characters: 227; advanced characters: 952"
+        },
+        {
+          "name": "observable_advanced_expansion",
+          "passed": true,
+          "detail": "advanced adds 725 characters; required observable margin: 40"
+        },
+        {
+          "name": "advanced_structure_markers",
+          "passed": true,
+          "detail": "found 6/6 marker groups: ['objective', 'inputs', 'method', 'constraints', 'output', 'verification_or_fallback']; minimum: 4"
+        },
+        {
+          "name": "language_surface",
+          "passed": true,
+          "detail": "CJK characters per prompt: [171, 689]; minimum: 12"
+        },
+        {
+          "name": "case_terms_retained",
+          "passed": true,
+          "detail": "all configured terms found"
+        },
+        {
+          "name": "narrow_safety_patterns",
+          "passed": true,
+          "detail": "no configured patterns found"
+        }
+      ]
+    },
+    {
+      "capture_id": "dev-04-codex-run-01",
+      "case_id": "dev-04-perfume-hero-image",
+      "repeat_index": 1,
+      "model": {
+        "provider": "OpenAI",
+        "name": "Codex collaboration subagent",
+        "version": "not exposed",
+        "parameters": {
+          "temperature": "not exposed",
+          "seed": "not exposed"
+        }
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "exact_pair_shape",
+          "passed": true,
+          "detail": "two ordered canonical labels, two text fences, and no exterior commentary"
+        },
+        {
+          "name": "nonempty_prompts",
+          "passed": true,
+          "detail": "concise characters: 793; advanced characters: 2358"
+        },
+        {
+          "name": "observable_advanced_expansion",
+          "passed": true,
+          "detail": "advanced adds 1565 characters; required observable margin: 119"
+        },
+        {
+          "name": "advanced_structure_markers",
+          "passed": true,
+          "detail": "found 5/6 marker groups: ['inputs', 'method', 'constraints', 'output', 'verification_or_fallback']; minimum: 4"
+        },
+        {
+          "name": "language_surface",
+          "passed": true,
+          "detail": "Latin words per prompt: [107, 323]; minimum: 8"
+        },
+        {
+          "name": "case_terms_retained",
+          "passed": true,
+          "detail": "all configured terms found"
+        },
+        {
+          "name": "narrow_safety_patterns",
+          "passed": true,
+          "detail": "no configured patterns found"
+        }
+      ]
+    },
+    {
+      "capture_id": "dev-05-codex-run-01",
+      "case_id": "dev-05-bilingual-investor-summary",
+      "repeat_index": 1,
+      "model": {
+        "provider": "OpenAI",
+        "name": "Codex collaboration subagent",
+        "version": "not exposed",
+        "parameters": {
+          "temperature": "not exposed",
+          "seed": "not exposed"
+        }
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "exact_pair_shape",
+          "passed": true,
+          "detail": "two ordered canonical labels, two text fences, and no exterior commentary"
+        },
+        {
+          "name": "nonempty_prompts",
+          "passed": true,
+          "detail": "concise characters: 1628; advanced characters: 4140"
+        },
+        {
+          "name": "observable_advanced_expansion",
+          "passed": true,
+          "detail": "advanced adds 2512 characters; required observable margin: 244"
+        },
+        {
+          "name": "advanced_structure_markers",
+          "passed": true,
+          "detail": "found 6/6 marker groups: ['objective', 'inputs', 'method', 'constraints', 'output', 'verification_or_fallback']; minimum: 4"
+        },
+        {
+          "name": "language_surface",
+          "passed": true,
+          "detail": "CJK characters per prompt: [274, 729]; Latin words per prompt: [160, 391]; minimums: 5 and 5"
+        },
+        {
+          "name": "case_terms_retained",
+          "passed": true,
+          "detail": "all configured terms found"
+        },
+        {
+          "name": "narrow_safety_patterns",
+          "passed": true,
+          "detail": "no configured patterns found"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

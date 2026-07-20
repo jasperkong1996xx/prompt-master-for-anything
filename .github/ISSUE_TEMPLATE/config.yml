@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and setup help / 问题与安装帮助
+    url: https://github.com/jasperkong1996xx/prompt-master-for-anything/discussions
+    about: Ask usage questions in English or Chinese. / 使用中文或英文提问。
+  - name: Private security report / 私密安全报告
+    url: https://github.com/jasperkong1996xx/prompt-master-for-anything/security/advisories/new
+    about: Report vulnerabilities privately; never disclose sensitive details in a public issue. / 请私下报告漏洞。
+

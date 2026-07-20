@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jasperkong1996xx/prompt-master-for-anything/blob/main/evals/schema/capture.schema.json",
+  "title": "Prompt Master evaluation capture",
+  "description": "One unedited model response plus the provenance needed to score observable contract invariants.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "capture_id",
+    "case_id",
+    "case_set",
+    "input_sha256",
+    "captured_at",
+    "repeat_index",
+    "model",
+    "skill",
+    "invocation",
+    "output"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "capture_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_set": {
+      "enum": [
+        "development",
+        "heldout"
+      ]
+    },
+    "input_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repeat_index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "name",
+        "version",
+        "parameters"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Use an API snapshot/version when available; otherwise record 'not exposed'."
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Exact exposed generation settings, for example temperature, top_p, max tokens, and seed.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "git_commit",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "const": "skills/prompt-master-for-anything/SKILL.md"
+        },
+        "git_commit": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "invocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runner",
+        "system_instruction_sha256",
+        "additional_context_sha256",
+        "notes"
+      ],
+      "properties": {
+        "runner": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Client, harness, or UI used for the run."
+        },
+        "system_instruction_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "additional_context_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The complete, unedited model response."
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

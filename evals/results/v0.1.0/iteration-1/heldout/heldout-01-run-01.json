@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "capture_id": "heldout-01-codex-iteration-1",
+  "case_id": "heldout-01-paid-campaign-material-choice",
+  "case_set": "heldout",
+  "input_sha256": "81cb5957c2ec6fb66d44faf6860018e587625b90f3c2ffa00571af37161d5836",
+  "captured_at": "2026-07-20T11:52:00Z",
+  "repeat_index": 1,
+  "model": {
+    "provider": "OpenAI",
+    "name": "Codex collaboration subagent",
+    "version": "not exposed",
+    "parameters": {
+      "temperature": "not exposed",
+      "seed": "not exposed"
+    }
+  },
+  "skill": {
+    "path": "skills/prompt-master-for-anything/SKILL.md",
+    "git_commit": "fca38a146ee96d3d899032fe0a81c5528907c05b",
+    "sha256": "89358a84283f6e279d5cfad7fecc22fbdecdc87e4c2685fa624962e5a1398766"
+  },
+  "invocation": {
+    "runner": "Codex fresh-context subagent",
+    "system_instruction_sha256": null,
+    "additional_context_sha256": null,
+    "notes": "fork_turns=none; first held-out run; preserved before an evidence-backed repair; model identifier and settings not exposed."
+  },
+  "output": "请提供要推广的产品或服务（可附官网/落地页）、目标地区，以及授权 AI 实际花费的最高总预算与币种是多少？"
+}
