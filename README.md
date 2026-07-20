@@ -183,6 +183,8 @@ docs/                                Compatibility and evaluation notes
 
 English, Chinese, and bilingual contributions are welcome. Useful contributions include a redacted failure case, a first-party platform correction, a natural bilingual example, or an installation report. Start with [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](ROADMAP.md), or [GitHub Discussions](https://github.com/jasperkong1996xx/prompt-master-for-anything/discussions).
 
+New here? Pick a [scoped good first issue](https://github.com/jasperkong1996xx/prompt-master-for-anything/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22). If the Skill saves you repeated prompt rewrites, star the repository so more builders can discover it.
+
 Security-sensitive reports belong in [private vulnerability reporting](SECURITY.md), not a public issue.
 
 ## Limitations

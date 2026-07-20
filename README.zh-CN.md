@@ -183,6 +183,8 @@ docs/                                兼容性与评测说明
 
 欢迎中文、英文和双语贡献。最有价值的贡献包括：脱敏失败案例、带官方证据的平台纠正、自然的双语示例，以及安装环境报告。请先阅读[贡献指南](CONTRIBUTING.md)、[路线图](ROADMAP.md)，或前往 [GitHub Discussions](https://github.com/jasperkong1996xx/prompt-master-for-anything/discussions)。
 
+第一次参与？可以先领取一个[范围清晰的新手任务](https://github.com/jasperkong1996xx/prompt-master-for-anything/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)。如果这个 Skill 确实帮你减少了反复改写提示词的时间，也欢迎 Star，让更多创作者发现它。
+
 安全敏感问题请通过[私密漏洞报告](SECURITY.md)提交，不要创建公开 Issue。
 
 ## 限制
