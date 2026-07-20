@@ -2,13 +2,13 @@
 
 ## Example 1: Chinese business-content request
 
-**简洁版提示词**
+**Concise Universal / 精简通用版**
 
 ```text
 为一家新开的精品咖啡店制定小红书开业内容方案。输入：城市、商圈、品牌特色、目标顾客、开业日期与优惠。输出 6 个选题；每个包含标题、内容要点、画面建议和互动引导。语气真实克制，不虚构客流、销量或评价；缺失信息标为【待补充】。
 ```
 
-**进阶版提示词**
+**Advanced Max / 高阶顶配版**
 
 ```text
 目标：为【城市/商圈】的【店名】制定可执行的小红书开业内容方案，突出【品牌特色】对【目标顾客】的具体价值。
@@ -22,13 +22,13 @@
 
 ## Example 2: English technical-review request
 
-**Concise Prompt**
+**Concise Universal / 精简通用版**
 
 ```text
 Review the supplied TypeScript pull request for security and correctness. Report only issues introduced by the change. For each finding, give severity, file and line, evidence, impact, and a concrete fix. If no material issue exists, say so and list remaining test gaps.
 ```
 
-**Advanced Prompt**
+**Advanced Max / 高阶顶配版**
 
 ```text
 Objective: Review the supplied TypeScript pull request for exploitable security defects, correctness bugs, and regression risk while preserving repository conventions.
