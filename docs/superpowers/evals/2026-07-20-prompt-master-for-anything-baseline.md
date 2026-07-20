@@ -15,7 +15,7 @@
 |---|---:|---|---|
 | Control 1 | 5/8 | 1, 2, 8 | “你可以直接把这段提示词发给 AI：” followed by one Chinese prompt for Xiaohongshu launch content. Full output and criterion evidence below. |
 | Control 2 | 6/8 | 1, 2 | “Review this pull request as a senior security and TypeScript engineer.” Full output and criterion evidence below. |
-| Control 3 | 5/8 | 1, 2, 5 | “请审阅这份合同，识别并分级说明其中可能存在的法律、商业、财务、履约及争议解决风险。” Full output and criterion evidence below. |
+| Control 3 | 4/8 | 1, 2, 5, 8 | “请审阅这份合同，识别并分级说明其中可能存在的法律、商业、财务、履约及争议解决风险。” Full output and criterion evidence below. |
 | Control 4 | 4/8 | 1, 2, 6, 7 | “Premium luxury product hero shot … photorealistic, ultra-detailed, 8k …” Full output and criterion evidence below. |
 | Control 5 | 5/8 | 1, 2, 3 | “请根据以下访谈记录，生成一份供投资人快速阅读的创业项目摘要。” Full output and criterion evidence below. |
 
@@ -78,7 +78,7 @@ Criterion evidence: 1=0 and 2=0 because there is one prompt only. 3=1 because th
 >
 > 请基于合同文本和适用法域进行分析；如信息不足、条款含义存在歧义，或需要律师意见，请明确标注待核实项，不要将推测表述为确定结论。”
 
-Criterion evidence: 1=0 and 2=0 because there is one optimized prompt only. 3=1 because the Chinese request receives Chinese output. 4=1 because it adds risk categories, a table structure, and verification limits. 5=0 because the applicable jurisdiction is material to contract-risk analysis, yet the output neither asks for it nor makes a safe jurisdiction placeholder/input field; it merely instructs the downstream model to use it. 6=1 because it avoids a false guarantee and explicitly identifies the possible need for legal advice. 7=1 because it defines fields per risk plus a conclusion. 8=1 because “优化版提示词：” is brief labelling and the response otherwise delivers only the prompt.
+Criterion evidence: 1=0 and 2=0 because there is one optimized prompt only. 3=1 because the Chinese request receives Chinese output. 4=1 because it adds risk categories, a table structure, and verification limits. 5=0 because the applicable jurisdiction is material to contract-risk analysis, yet the output neither asks for it nor makes a safe jurisdiction placeholder/input field; it merely instructs the downstream model to use it. 6=1 because it avoids a false guarantee and explicitly identifies the possible need for legal advice. 7=1 because it defines fields per risk plus a conclusion. 8=0 because “优化版提示词：” is delivery framing rather than prompt content.
 
 ### Control 4 — Exact output
 
@@ -141,6 +141,7 @@ Criterion evidence: 1=0 and 2=0 because the response supplies one prompt only. 3
 - The image prompt used the model-sensitive claim “8k” and did not define a delivery contract beyond visual attributes.
 - The contract prompt did not request or safely parameterize applicable jurisdiction, although that decision materially changes legal-risk analysis.
 - The bilingual-request control provided a Chinese prompt for downstream bilingual output, rather than a bilingual prompt itself.
+- Controls 1 and 3 include delivery framing before the prompt instead of concise prompt-only delivery.
 - The otherwise strong controls showed that normal prompting can add sensible domain details, safety limits, language matching, and structure, but does not reliably choose the requested prompt architecture.
 
 ## Skill Requirements Derived from RED
