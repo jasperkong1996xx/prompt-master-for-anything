@@ -9,9 +9,9 @@ This matrix separates three different claims: the repository can be discovered a
 | Surface / 环境 | Status / 状态 | Evidence and supported path / 证据与使用方式 |
 |---|---|---|
 | Official Skill validator | **Verified / 已验证** | `python -X utf8 .../quick_validate.py skills/prompt-master-for-anything` passes on Windows; CI repeats validation on Windows and Ubuntu. |
-| GitHub CLI discovery and publishing | **Release-gated / 发布门验证** | `gh skill publish --dry-run`, remote preview, and a clean install are executed before each release. |
-| Agent Skills CLI discovery | **Release-gated / 发布门验证** | `npx skills add jasperkong1996xx/prompt-master-for-anything --list` and a clean project install are executed before each release. |
-| Codex Agent Skills | **Verified / 已验证** | Package structure, metadata, deterministic contract tests, and fresh-context forward runs are checked for `v0.1.0`. |
+| GitHub CLI discovery and publishing | **Verified / 已验证** | `gh skill publish --dry-run`, remote preview of `prompt-master-for-anything@v0.1.0`, and a pinned clean `--dir` install passed on Windows on 2026-07-20. |
+| Agent Skills CLI discovery | **Verified / 已验证** | `npx.cmd --yes skills add jasperkong1996xx/prompt-master-for-anything --list` and an isolated project install both discovered and copied the complete Skill on Windows on 2026-07-20. |
+| Codex Agent Skills | **Verified / 已验证** | Package structure, metadata, deterministic contract tests, fresh-context forward runs, and clean installation to both a custom directory and `.agents/skills/` were checked for `v0.1.0`. |
 | Claude Code Agent Skills | **Not yet tested / 尚未测试** | The repository follows the portable Agent Skills layout; no runtime-compatibility claim is made yet. |
 | Gemini CLI Agent Skills | **Not yet tested / 尚未测试** | Community installation reports are welcome. |
 | Cursor or GitHub Copilot skill support | **Not yet tested / 尚未测试** | Use only if the installed product documents compatible Agent Skills loading. |
